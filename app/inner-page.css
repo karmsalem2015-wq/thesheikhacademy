@@ -225,3 +225,34 @@
  .academy-lesson-top .academy-icon svg{width:19px;height:19px}
  .inner-page .academy-lesson-grid p{margin-top:.65rem}
 }
+
+/* Unified catalog: compact search, accessible category disclosure, real category links. */
+.browse-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px) auto;gap:.75rem;align-items:center;margin-bottom:1.75rem;color:var(--green);font-size:.875rem}
+.browse-search{display:flex;min-width:0;gap:.5rem;align-items:center}
+.browse-search-field,.browse-dropdown summary{display:flex;align-items:center;gap:.6rem;min-width:0;min-height:46px;padding:0 .9rem;border:1px solid #c7d5cc;border-radius:.8rem;background:#fffef9;color:var(--green)}
+.browse-search-field{flex:1}
+.browse-search-field:focus-within{outline:2px solid #c6a461;outline-offset:2px}
+.browse-search-field input{width:100%;min-width:0;outline:none;border:0;background:none;font-size:.875rem;padding:.7rem 0}
+.browse-search-field input::-webkit-search-cancel-button{display:none}
+.browse-clear{display:grid;place-items:center;min-width:28px;min-height:28px;margin-right:-.25rem;border-radius:50%;color:#577367}
+.browse-search-submit{min-height:46px;padding:0 1rem;background:var(--green);color:#ffdb8d;border:1px solid var(--green);border-radius:.8rem;font-weight:700}
+.browse-search-submit:hover{background:#12513c}
+.browse-dropdown{position:relative;min-width:0;z-index:5}
+.browse-dropdown summary{cursor:pointer;list-style:none;font-weight:650;min-height:46px}
+.browse-dropdown summary::-webkit-details-marker{display:none}
+.browse-dropdown summary>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browse-dropdown[open] summary{border-color:#aa8546}
+.browse-dropdown[open] summary>svg:last-child{transform:rotate(180deg)}
+.browse-dropdown nav{position:absolute;top:calc(100% + .4rem);left:0;right:0;z-index:5;display:grid;gap:.15rem;padding:.35rem;background:#fffef9;border:1px solid #c8d4cc;border-radius:.85rem;box-shadow:0 12px 30px #062b2030}
+.browse-dropdown nav a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:42px;padding:.5rem .65rem;border-radius:.55rem;color:var(--green)}
+.browse-dropdown nav a[aria-current]{background:#eaf1e9;font-weight:750}
+.browse-dropdown nav a:is(:hover,:focus-visible){background:#f6ecd2}
+.browse-count{color:#536d61;font-weight:600;white-space:nowrap}
+@media(max-width:767px){
+ .browse-controls{grid-template-columns:minmax(0,1fr) auto;gap:.6rem;margin-bottom:1.35rem}
+ .browse-search{grid-column:1/-1}
+ .browse-dropdown{grid-column:1}
+ .browse-count{grid-column:2;text-align:right}
+ .browse-search-field,.browse-dropdown summary{padding-inline:.75rem}
+ .browse-search-submit{padding-inline:.85rem}
+}

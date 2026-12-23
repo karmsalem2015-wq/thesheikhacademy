@@ -1,7 +1,8 @@
 "use client";
 
 import { useContext, useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import BrowseFilters from "../browse-filters";
 import { SiteContext } from "../interactive";
 import { courseDetails } from "../catalog";
 import { cardImageProps, courseImageProps } from "../media";
@@ -29,21 +30,12 @@ export default function CourseList({ category }: { category?: string }) {
             <h1 data-reveal="heading" data-delay="1">{current ? current.title : <>Explore our <em>courses</em></>}</h1>
             {current && <p className="track-intro" data-reveal="up" data-delay="2">{intros[current.id]}</p>}
           </div>
-          <label className="catalog-search" data-reveal="right" data-delay="2">
-            <Search size={20} />
-            <input aria-label="Search courses" type="search" value={query} placeholder="Search courses or topics"
-              onChange={e => setQuery(e.target.value)} />
-          </label>
         </div>
       </div>
       <div className="shell inner-content">
-        <div className="browse-bar" data-reveal-self="up">
-          <div className="browse-links" role="group" aria-label="Course categories">
-            <a aria-current={!current ? "page" : undefined} href="/courses/">All courses</a>
-            {programs.map(p => <a key={p.id} aria-current={p === current ? "page" : undefined} href={`/courses/${p.id}/`}>{p.title}</a>)}
-          </div>
-          <span role="status">{results.length} {results.length === 1 ? "course" : "courses"}</span>
-        </div>
+        <BrowseFilters kind="courses" value={query} onSearch={setQuery}
+          options={[{title:"All courses",href:"/courses/",active:!current},...programs.map(p=>({title:p.title,href:`/courses/${p.id}/`,active:p===current}))]}
+          count={results.length} />
         {results.length === 0 && (
           <div className="empty-results">
             <h2>No courses match your search</h2>

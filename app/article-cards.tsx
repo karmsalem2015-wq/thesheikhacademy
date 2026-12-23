@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { ArticleItem } from "./articles";
 import { cardImageProps } from "./media";
 
-export default function ArticleCards({ articles }: { articles: readonly ArticleItem[] }) {
+export default function ArticleCards({ articles }: { articles: readonly Pick<ArticleItem, "slug" | "title" | "category" | "art" | "excerpt">[] }) {
   return (
     <div className="home-stories">
       {articles.map(({ slug, art, category, title, excerpt }) => (

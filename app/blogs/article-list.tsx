@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { articleCategoryDescriptions } from "../articles";
 import { getBlogsData } from "../site-data";
 import { articleGroups, topicSlug } from "../catalog";
-import ArticleCards from "../article-cards";
+import ArticleBrowser from "./article-browser";
 import InnerPage from "../inner-page";
 
 export default async function ArticleList({ topic }: { topic?: string }) {
@@ -19,16 +19,11 @@ export default async function ArticleList({ topic }: { topic?: string }) {
         </div>
       </div>
       <div className="shell inner-content">
-        <div className="browse-bar" data-reveal-self="up">
-          <div className="browse-links" role="group" aria-label="Blog categories">
-            <a href="/blogs/" aria-current={!topic ? "page" : undefined}>All articles</a>
-            {articleGroups(articles).map(g => (
-              <a key={g.href} href={g.href} aria-current={topic === topicSlug(g.title) ? "page" : undefined}>{g.title}</a>
-            ))}
-          </div>
-        </div>
         <h2 className="sr-only">{topic ? selected[0].category + " articles" : "All articles"}</h2>
-        <ArticleCards articles={selected} />
+        <ArticleBrowser
+          articles={selected.map(({slug,title,category,art,excerpt,courseTitle}) => ({slug,title,category,art,excerpt,courseTitle}))}
+          options={[{title:"All articles",href:"/blogs/",active:!topic},...articleGroups(articles).map(g => ({title:g.title,href:g.href,active:topic === topicSlug(g.title)}))]}
+        />
       </div>
     </InnerPage>
   );
