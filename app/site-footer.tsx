@@ -22,7 +22,7 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
                 decoding="async"
               />
             </a>
-            <p>One-to-one Quran, Arabic and Islamic studies lessons for children and adults worldwide.</p>
+            <p className="footer-desc"><span className="footer-desc-desktop">One-to-one Quran, Arabic and Islamic studies lessons for children and adults worldwide.</span><span className="footer-desc-mobile">Quran, Arabic &amp; Islamic studies<br/>1-to-1 online lessons for all ages.</span></p>
             <SocialLinks className="footer-social" social={contact} />
           </div>
           <div className="footer-group" role="navigation" aria-label="Academy" data-reveal="up" data-delay="1">
