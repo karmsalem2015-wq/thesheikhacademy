@@ -19,8 +19,8 @@ export default function PageShareActions({listHref,listLabel,title,url}: {listHr
   }
   return <div className="page-share">
     <div className="page-share-buttons">
-      <a href={listHref}><ArrowLeft size={16} aria-hidden="true"/>{listLabel}</a>
-      <button type="button" onClick={share}><Share2 size={16} aria-hidden="true"/>Share</button>
+      <a href={listHref} aria-label={listLabel} title={listLabel}><ArrowLeft size={22} aria-hidden="true"/></a>
+      <button type="button" aria-label="Share" title="Share" onClick={share}><Share2 size={22} aria-hidden="true"/></button>
     </div>
     <span role="status" aria-live="polite">{message}</span>
     {manual && <input aria-label="Page link" readOnly value={url} onFocus={event=>event.currentTarget.select()}/>}

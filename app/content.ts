@@ -165,7 +165,7 @@ export const steps: readonly (readonly [string, string])[] = [
     "Receive your private Zoom classroom link and join easily from your phone, tablet, or computer.",
   ],
   [
-    "Enjoy 2 Free 30-Minute Classes",
+    "Enjoy 2 Free 30-Min Classes",
     "Experience two complete trial lessons with personal feedback before choosing your weekly plan.",
   ],
 ];
@@ -288,7 +288,7 @@ export const faqs: readonly (readonly [string, string])[] = [
     "Once you agree on a time with our team, we’ll share a Zoom link. Join from your phone, tablet or computer with a working microphone.",
   ],
   [
-    "How much do classes cost after the trial?",
+    "How much do lessons cost?",
     `Our Starter plan begins at $${pricingPlans[0].prices[30].monthly} USD per month, for one 30-minute class each week. Other plans depend on class length and frequency. See our pricing page for all plans.`,
   ],
   ["How do I pay for lessons?", "Payment arrangements are agreed directly with The Sheikh Academy. No payments or card details are collected through this website."],

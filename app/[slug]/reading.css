@@ -1,6 +1,6 @@
 article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:none}
 .reading-cover {padding:calc(var(--bar) + clamp(2rem,4vw,4rem)) 0 clamp(2rem,4vw,4rem);background:linear-gradient(110deg,#03281efa,#093e30c9),var(--pattern-bg) center/cover;color:white;border-bottom:2px solid #d5b065}
-.reading-cover .shell {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:5%;row-gap:0;align-items:center;grid-template-areas:"intro art" "byline art"}
+.reading-cover .shell {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:5%;row-gap:0;align-items:center;grid-template-areas:"tools tools" "intro art" "byline art"}
 .reading-intro{grid-area:intro;align-self:end;min-width:0}
 .reading-byline{grid-area:byline;align-self:start;min-width:0}
 .reading-cover a {color:inherit;font-weight:600}
@@ -60,7 +60,7 @@ article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:non
 .reading-course-actions .control {height:auto;min-height:46px;white-space:normal;padding:.65rem 1.1rem}
 .reading-course-actions .secondary{color:white}
 @media(max-width:767px){
-  .reading-cover .shell {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "art" "byline";gap:1.25rem}
+  .reading-cover .shell {grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "intro" "art" "byline";gap:1.25rem}
   .reading-cover .eyebrow {margin-top:1.15rem}
   .reading .reading-cover img {aspect-ratio:2}
   .reading-body {width:min(89%,48rem)}
@@ -78,3 +78,5 @@ article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:non
 .reading .reading-quote{font-weight:700;line-height:1.75}
 .reading .reading-body h3,.reading .reading-faq summary,
 .reading .reading-takeaways h2,.reading .reading-course h2{font-size:var(--editorial-heading);font-weight:700}
+
+@media(max-width:767px){.reading-cover .page-share{margin-bottom:-.65rem}}

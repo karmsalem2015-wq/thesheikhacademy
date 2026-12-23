@@ -78,9 +78,9 @@ export default async function About() {
           <h2 data-reveal="heading" data-delay="1">What happens in a lesson?</h2>
         </div>
         <div className="info-grid academy-lesson-grid">
-          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><Video aria-hidden="true" /></span><span aria-hidden="true">01</span></div><h3>Meet one-to-one</h3><p>Join your teacher on Zoom. Tell them what you already know and what you want to work on.</p></div>
-          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><BookOpen aria-hidden="true" /></span><span aria-hidden="true">02</span></div><h3>Practice together</h3><p>Read a passage, try a conversation or explore a question about faith. Your teacher adapts the pace as you go.</p></div>
-          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><MessageCircle aria-hidden="true" /></span><span aria-hidden="true">03</span></div><h3>Leave with a next step</h3><p>Review corrections with your teacher and choose a manageable task to practice before your next class.</p></div>
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><Video aria-hidden="true" /></span><h3>Meet one-to-one</h3><span aria-hidden="true">01</span></div><p>Join your teacher on Zoom. Tell them what you already know and what you want to work on.</p></div>
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><BookOpen aria-hidden="true" /></span><h3>Practice together</h3><span aria-hidden="true">02</span></div><p>Read a passage, try a conversation or explore a question about faith. Your teacher adapts the pace as you go.</p></div>
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><MessageCircle aria-hidden="true" /></span><h3>Leave with a next step</h3><span aria-hidden="true">03</span></div><p>Review corrections with your teacher and choose a manageable task to practice before your next class.</p></div>
         </div>
         <div className="academy-cta" data-reveal-self="up">
           <div>

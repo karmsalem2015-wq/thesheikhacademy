@@ -62,16 +62,14 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
   const { openTrial, programs } = useContext(SiteContext);
   const [menu, setMenu] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
-  const [solid, setSolid] = useState(!!page);
+  const [solid, setSolid] = useState(false);
   const active = page ?? "home";
   const header = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (page) return;
-    const hero = document.getElementById("home");
-    if (!hero) return;
-    const update = () => setSolid(hero.getBoundingClientRect().bottom <= (header.current?.offsetHeight ?? 0));
+    const hero = document.getElementById("home") ?? document.querySelector(".inner-banner, .reading-cover, .pricing-band.is-standalone");
+    const update = () => setSolid(!hero || window.scrollY > 12);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -275,7 +273,7 @@ export function Whatsapp() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner, .reading-cover");
+    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner, .reading-cover, .pricing-band.is-standalone");
     const footer = document.getElementById("footer");
     const trial = document.getElementById("trial");
     let frame = 0;
@@ -287,7 +285,11 @@ export function Whatsapp() {
       const footerVisible = Boolean(footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0);
       const trialRect = document.getElementById("trial")?.getBoundingClientRect();
       const trialVisible = Boolean(trialRect && trialRect.top < window.innerHeight && trialRect.bottom > 0);
-      setVisible(afterHero && !footerVisible && !trialVisible);
+      const overlapsAction = window.innerWidth < 1024 && Array.from(document.querySelectorAll<HTMLElement>("main .control.gold, main .plan-cta")).some(el => {
+        const r=el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.left < 70 && r.right > 12 && r.top < window.innerHeight - 10 && r.bottom > window.innerHeight - 85;
+      });
+      setVisible(afterHero && !footerVisible && !trialVisible && !overlapsAction);
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(sync);

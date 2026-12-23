@@ -271,6 +271,7 @@ export default async function ArticlePage({ params }: Props) {
         <article className="reading">
           <div className="reading-cover" data-stage="">
             <div className="shell">
+              <PageShareActions listHref="/blogs/" listLabel="All articles" title={article.title} url={url} />
               <div className="reading-intro">
                 <nav className="reading-breadcrumb" aria-label="Breadcrumb">
                   <ol>
@@ -302,7 +303,6 @@ export default async function ArticlePage({ params }: Props) {
                     {article.modifiedDate !== article.originalDate && <>Updated <time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time><span aria-hidden="true"> · </span></>}
                     <span>{readingTime} min read</span>
                   </p>
-                <PageShareActions listHref="/blogs/" listLabel="All articles" title={article.title} url={url} />
               </div>
             </div>
           </div>

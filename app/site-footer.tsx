@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import type { SiteSharedData } from "./site-data";
 import { MEDIA, mediaSrcSet, mediaUrl } from "./media";
 import SocialLinks from "./social-links";
@@ -56,7 +56,6 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
         <div className="footer-base" data-reveal="fade" data-delay="4">
           <span>© {new Date().getFullYear()} The Sheikh Academy</span>
           <div className="footer-legal"><a href="/#faq">FAQs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refunds</a></div>
-          <a className="footer-top" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </div>
     </footer>

@@ -85,6 +85,7 @@ export default async function CourseSingle({ course, details }: { course: Course
       <JsonLd data={breadcrumbs} />
       <div className="inner-banner course-single-banner">
         <div className="shell course-hero-grid" data-stage="">
+          <PageShareActions listHref="/courses/" listLabel="All courses" title={course.title} url={courseUrl} />
           <div className="course-hero-copy">
             <nav className="course-breadcrumb" aria-label="Breadcrumb">
               <a href="/courses/">Courses</a><span aria-hidden="true">/</span>
@@ -109,7 +110,6 @@ export default async function CourseSingle({ course, details }: { course: Course
               <a href={bookHref} className="control gold">Book a Free Trial <ArrowRight size={18} aria-hidden="true" /></a>
               <a href="/pricing/" className="text-link">See plans and prices <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
-            <PageShareActions listHref="/courses/" listLabel="All courses" title={course.title} url={courseUrl} />
           </div>
         </div>
       </div>
@@ -164,8 +164,10 @@ export default async function CourseSingle({ course, details }: { course: Course
       <section className="shell course-block course-teacher">
         <SectionTitle label="Teacher">Who will teach <em>this course</em></SectionTitle>
         <div className="course-prose">
-          <p>Your teacher is matched to your level and your preferred time after the free trial request.</p>
-          <p>You can ask for a male or a female teacher when you book.</p>
+          <ul className="course-check-list">
+            <li><CheckCircle2 size={20} aria-hidden="true"/><span>Your teacher is matched to your level and your preferred time after the free trial request.</span></li>
+            <li><CheckCircle2 size={20} aria-hidden="true"/><span>You can ask for a male or a female teacher when you book.</span></li>
+          </ul>
         </div>
       </section>
 
@@ -187,7 +189,7 @@ export default async function CourseSingle({ course, details }: { course: Course
 
       <section className="shell course-block course-price-note" aria-label="Course pricing information">
         <p className="course-price-copy">Every course is taught one-to-one.</p>
-        {starter && <p className="course-price-start">From <strong>${starter.monthly}</strong> per month · {starter.perClass.replace("/class", "")} per 30-minute class</p>}
+        {starter && <div className="course-price-start"><p>From <strong>${starter.monthly}</strong> / month</p><span>{starter.perClass.replace("/class", "")} per 30-minute class</span></div>}
         <p>Plans for 1, 2, 3 or 4 classes per week; 45- and 60-minute classes available.</p>
         <a className="text-link" href="/pricing/">See all plans <ArrowRight size={16} aria-hidden="true" /></a>
       </section>

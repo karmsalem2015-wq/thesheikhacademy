@@ -292,7 +292,7 @@ export default async function Home() {
                     {question}
                     <span className="faq-toggle" aria-hidden="true" />
                   </summary>
-                  <p>{answer}{question.includes("cost after") && <> <a href="/pricing/" className="text-link">View plans and prices.</a></>}{question.includes("refund") && <> <a href="/refund/" className="text-link">Read our refund policy.</a></>}</p>
+                  <p>{answer}{question === "How much do lessons cost?" && <> <a href="/pricing/" className="text-link">View plans and prices.</a></>}{question.includes("refund") && <> <a href="/refund/" className="text-link">Read our refund policy.</a></>}</p>
                 </details>
               ))}
             </div>

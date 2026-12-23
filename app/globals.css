@@ -815,3 +815,11 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
   .founder-panel .founder-cards{order:4}
   .founder-panel .founder-actions{order:5}
 }
+
+@media(max-width:767px){
+  .founder-card h3,.journey-title-row h3{font-size:1rem;font-weight:700;text-wrap:wrap}
+  .founder-card-head,.journey-title-row{gap:.45rem}
+  .founder-card{padding:.75rem}
+  .founder-card .pillar-icon{width:30px;height:30px}
+  .faq summary{font-size:1rem;gap:.65rem}
+}

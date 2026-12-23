@@ -214,3 +214,14 @@
   .contact-method-grid{grid-template-columns:1fr;gap:.75rem}
   .contact-method-card{padding:.85rem 1rem}
 }
+
+.catalog-card:not(.catalog-cta) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.inner-page .academy-lesson-top h3{margin:0;flex:1;text-wrap:wrap;min-width:0}
+.inner-page .academy-lesson-top{gap:.65rem}
+@media(max-width:767px){
+ .academy-lesson-grid>div{padding:1rem}
+ .academy-lesson-top>span:last-child{font-size:1.25rem}
+ .academy-lesson-top .academy-icon{width:36px;height:36px}
+ .academy-lesson-top .academy-icon svg{width:19px;height:19px}
+ .inner-page .academy-lesson-grid p{margin-top:.65rem}
+}
