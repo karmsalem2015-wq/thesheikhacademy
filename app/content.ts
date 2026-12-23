@@ -170,29 +170,6 @@ export const steps: readonly (readonly [string, string])[] = [
   ],
 ];
 
-export const faqs: readonly (readonly [string, string])[] = [
-  [
-    "What’s included in the free trial?",
-    "You’ll have two free online lessons, each lasting 30 minutes. Meet your teacher, talk through your goals and try a lesson before deciding whether to continue.",
-  ],
-  [
-    "Do I need to speak Arabic?",
-    "No. Our teachers explain each step in English. You can start with the Arabic alphabet or build on what you already know.",
-  ],
-  [
-    "Can I choose a male or female teacher?",
-    "Yes. Tell us your preference when arranging your trial and we’ll match you with an available teacher.",
-  ],
-  [
-    "How do I join a class?",
-    "Once you agree on a time with our team, we’ll share a Zoom link. Join from your phone, tablet or computer with a working microphone.",
-  ],
-  [
-    "How much do classes cost after the trial?",
-    "Fees depend on the length and frequency of your classes. Contact us for a plan that fits your schedule. Payments are arranged directly with the academy.",
-  ],
-];
-
 export type PricingDuration = 30 | 45 | 60;
 
 export interface PricingTierPrice {
@@ -293,6 +270,32 @@ export const pricingPlans: readonly PricingPlan[] = [
     ],
   },
 ];
+export const faqs: readonly (readonly [string, string])[] = [
+  [
+    "What’s included in the free trial?",
+    "You’ll have two free 30-minute online lessons. Meet your teacher, assess your level and agree on a study plan, schedule and suitable paid plan. No card or payment method is required, and there is no obligation to continue.",
+  ],
+  [
+    "Do I need to speak Arabic?",
+    "No. Our teachers explain each step in English. You can start with the Arabic alphabet or build on what you already know.",
+  ],
+  [
+    "Can I choose a male or female teacher?",
+    "Yes. Tell us your preference when arranging your trial and we’ll match you with an available teacher.",
+  ],
+  [
+    "How do I join a class?",
+    "Once you agree on a time with our team, we’ll share a Zoom link. Join from your phone, tablet or computer with a working microphone.",
+  ],
+  [
+    "How much do classes cost after the trial?",
+    `Our Starter plan begins at $${pricingPlans[0].prices[30].monthly} USD per month, for one 30-minute class each week. Other plans depend on class length and frequency. See our pricing page for all plans.`,
+  ],
+  ["How do I pay for lessons?", "Payment arrangements are agreed directly with The Sheikh Academy. No payments or card details are collected through this website."],
+  ["Can I change my class schedule?", "Yes. Agree the days and times with your teacher during the free lessons. Reschedule lessons by coordinating in advance with your teacher, subject to availability."],
+  ["Can I cancel and request a refund?", "During your first paid month, you may request a refund for the unused portion of your plan after the value of lessons already delivered is deducted. After the first month, voluntary refunds are not available under this policy, without limiting any mandatory consumer rights. Contact the academy to arrange cancellation."],
+];
+
 export interface ClassSession {
   id: string;
   title: string;

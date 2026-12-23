@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { ArrowRight, BookOpen, Compass, GraduationCap, Layers, MessageCircle, Telescope, Users, Video } from "lucide-react";
 import { getSiteSharedData } from "../site-data";
 import InnerPage from "../inner-page";
@@ -5,10 +6,7 @@ import { MEDIA, mediaSrcSet, mediaUrl } from "../media";
 import { TrialButton } from "../interactive";
 
 export const revalidate = 86400;
-export const metadata = {
-  title: "About Us | The Sheikh Academy",
-  description: "Meet Sheikh Muhammad Othman Al-Tawil and learn how our teachers guide children and adults through private online lessons.",
-};
+export const metadata = pageMetadata("About Us | The Sheikh Academy", "Meet Sheikh Muhammad Othman Al-Tawil and learn how our teachers guide children and adults through private online lessons.", "/about/");
 
 export default async function About() {
   const { programs } = await getSiteSharedData();

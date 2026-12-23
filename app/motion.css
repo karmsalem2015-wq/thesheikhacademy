@@ -41,80 +41,48 @@
     to { transform: scaleX(1); opacity: 0.7; }
   }
 
-  /* Initial hidden states — only active once JS attaches data-motion="ready" */
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal],
-  html[data-motion="ready"] [data-reveal-self]:not([data-in]) {
-    opacity: 0;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="up"],
-  html[data-motion="ready"] [data-reveal-self="up"]:not([data-in]) {
-    translate: 0 22px;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="heading"] {
-    translate: 0 26px;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="card"],
-  html[data-motion="ready"] [data-reveal-self="card"]:not([data-in]) {
-    translate: 0 26px;
-    scale: 0.982;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="item"],
-  html[data-motion="ready"] [data-reveal-self="item"]:not([data-in]) {
-    translate: 0 18px;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="left"],
-  html[data-motion="ready"] [data-reveal-self="left"]:not([data-in]) {
-    translate: -26px 0;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="right"],
-  html[data-motion="ready"] [data-reveal-self="right"]:not([data-in]) {
-    translate: 26px 0;
-  }
-  html[data-motion="ready"] [data-stage]:not([data-in]) .label::before,
-  html[data-motion="ready"] [data-stage]:not([data-in]) .label::after {
-    transform: scaleX(0);
-    opacity: 0;
-  }
+  /* Static content is always visible. Only a successful observer can opt
+     a currently visible element into a short, one-shot entrance. */
 
   /* Revealed resting state + backwards-only keyframes (zero lingering GPU layers after settle) */
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal],
+  html[data-motion="ready"] [data-reveal][data-in="true"],
   html[data-motion="ready"] [data-reveal-self][data-in="true"] {
     opacity: 1;
     translate: none;
     scale: none;
   }
 
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="up"],
+  html[data-motion="ready"] [data-reveal="up"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="up"][data-in="true"] {
     animation: m-up var(--m-dur) var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="heading"] {
+  html[data-motion="ready"] [data-reveal="heading"][data-in="true"] {
     animation: m-heading 680ms var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="card"],
+  html[data-motion="ready"] [data-reveal="card"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="card"][data-in="true"] {
     animation: m-card 660ms var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="item"],
+  html[data-motion="ready"] [data-reveal="item"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="item"][data-in="true"] {
     animation: m-item 540ms var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="left"],
+  html[data-motion="ready"] [data-reveal="left"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="left"][data-in="true"] {
     animation: m-left 700ms var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="right"],
+  html[data-motion="ready"] [data-reveal="right"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="right"][data-in="true"] {
     animation: m-right 700ms var(--m-ease) var(--d, 0ms) backwards;
   }
-  html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="fade"],
+  html[data-motion="ready"] [data-reveal="fade"][data-in="true"],
   html[data-motion="ready"] [data-reveal-self="fade"][data-in="true"] {
     animation: m-fade 560ms var(--m-ease) var(--d, 0ms) backwards;
   }
 
   /* Gold hairline drawing micro-animation on section eyebrows */
-  html[data-motion="ready"] [data-stage][data-in="true"] .label::before,
-  html[data-motion="ready"] [data-stage][data-in="true"] .label::after {
+  html[data-motion="ready"] .label[data-in="true"]::before,
+  html[data-motion="ready"] .label[data-in="true"]::after {
     transform-origin: center;
     animation: m-line 640ms var(--m-ease) 90ms backwards;
   }
@@ -132,14 +100,8 @@
 
   /* Clean vertical entrances below 1024px so side slides never cause overflow */
   @media (max-width: 1023px) {
-    html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="left"],
-    html[data-motion="ready"] [data-stage]:not([data-in]) [data-reveal="right"],
-    html[data-motion="ready"] [data-reveal-self="left"]:not([data-in]),
-    html[data-motion="ready"] [data-reveal-self="right"]:not([data-in]) {
-      translate: 0 22px;
-    }
-    html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="left"],
-    html[data-motion="ready"] [data-stage][data-in="true"] [data-reveal="right"],
+    html[data-motion="ready"] [data-reveal="left"][data-in="true"],
+    html[data-motion="ready"] [data-reveal="right"][data-in="true"],
     html[data-motion="ready"] [data-reveal-self="left"][data-in="true"],
     html[data-motion="ready"] [data-reveal-self="right"][data-in="true"] {
       animation-name: m-up;

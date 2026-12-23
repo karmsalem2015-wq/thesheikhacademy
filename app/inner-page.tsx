@@ -4,7 +4,7 @@ import { getSiteSharedData } from "./site-data";
 import "./inner-page.css";
 
 export default async function InnerPage({ page, children }: {
-  page: "courses" | "about" | "contact" | "blogs";
+  page: "courses" | "about" | "contact" | "blogs" | "book";
   children: React.ReactNode;
 }) {
   const { programs, contact } = await getSiteSharedData();

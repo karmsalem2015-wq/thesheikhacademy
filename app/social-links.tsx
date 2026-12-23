@@ -41,6 +41,12 @@ export default function SocialLinks({ social, className }: { social: ContactInfo
           />
         </svg>
       </a>
+      <a href={social.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M16 2A13.8 13.8 0 0 0 4.1 22.8L2 30.3l7.7-2A13.9 13.9 0 1 0 16 2Zm0 2.4A11.5 11.5 0 1 1 10.1 26l-4.7 1.1 1.2-4.6A11.5 11.5 0 0 1 16 4.4Z" />
+          <path d="M11.3 9.4q.8-.2 1.2.6l1.4 3.2q.2.5-.2 1l-1.1 1.4q-.3.3.1.9 1.9 3 5.2 4.1.5.2.8-.2l1.5-1.9q.3-.4.9-.1l3.1 1.5q.4.2.3.9-.3 2.7-3.7 3-2 .1-5.2-1.6-4.3-2.4-6.6-7.2-1.3-3.4 1.1-5.4.4-.3 1.2-.2Z" />
+        </svg>
+      </a>
     </div>
   );
 }

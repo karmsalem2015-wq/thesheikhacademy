@@ -12,6 +12,8 @@ import {
 import { pickScenePreloadUrl, sceneImageProps, thumbImageProps } from "./media";
 import { useCourseDock } from "./use-course-dock";
 import SocialLinks from "./social-links";
+import { coursePageRoutes } from "./courses/course-routes";
+import { courseImageProps } from "./media";
 import "./showcase.css";
 
 export default function Showcase({
@@ -49,18 +51,15 @@ export default function Showcase({
     motion.addEventListener("change", preference);
     let visible = false;
     const visibility = () =>
-      setInactive(!visible || document.hidden || !!document.querySelector("dialog[open]"));
+      setInactive(!visible || document.hidden);
     const viewport = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       visibility();
     });
     viewport.observe(section.current!);
-    const dialog = new MutationObserver(visibility);
-    dialog.observe(document.querySelector("dialog")!, { attributeFilter: ["open"] });
     document.addEventListener("visibilitychange", visibility);
     return () => {
       viewport.disconnect();
-      dialog.disconnect();
       document.removeEventListener("visibilitychange", visibility);
       motion.removeEventListener("change", preference);
     };
@@ -99,7 +98,7 @@ export default function Showcase({
 
   return (
     <>
-      <Header course={current.course} />
+      <Header />
       <section
         ref={section}
         id="home"
@@ -208,7 +207,7 @@ export default function Showcase({
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
           >
-            <TrialButton course={current.course} />
+            <TrialButton />
             <a className="control secondary" href="/courses/">
               <BookOpen size={19} />
               Explore Courses
@@ -227,11 +226,12 @@ export default function Showcase({
             onMouseLeave={() => setHover(false)}
           >
             {slides.map((course, i) => {
-              const thumb = thumbImageProps(course.art);
+              const route = coursePageRoutes.find(c => c.id === course.slug);
+              const thumb = route ? courseImageProps(route.pageSlug, true) : thumbImageProps(course.art);
               return (
                 <button
                   key={course.slug}
-                  aria-label={course.label}
+                  aria-label={course.tab}
                   aria-pressed={i === index}
                   onClick={() => move(i, i > index ? 1 : -1)}
                 >
@@ -243,7 +243,7 @@ export default function Showcase({
                       alt=""
                       width={thumb.width}
                       height={thumb.height}
-                      loading={i < 4 ? "eager" : "lazy"}
+                      loading="lazy"
                       decoding="async"
                     />
                   </span>

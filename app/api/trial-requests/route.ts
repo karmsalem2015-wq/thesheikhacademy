@@ -134,7 +134,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { record, duplicate } = await saveTrialRequest({
+  // The existing local store is not durable on Vercel. Never pretend that a
+  // submission has been saved if persistence fails; let the UI offer a direct
+  // handoff to the academy while the approved dashboard integration is pending.
+  let saved: Awaited<ReturnType<typeof saveTrialRequest>>;
+  try {
+    saved = await saveTrialRequest({
     firstName,
     lastName,
     studentGender: studentGender!,
@@ -148,6 +153,11 @@ export async function POST(request: NextRequest) {
     note,
     timezone,
   });
+
+  } catch {
+    return jsonNoStore({ ok: false, error: "We could not confirm your request online. Please contact the academy directly using the options below." }, 503);
+  }
+  const { record, duplicate } = saved;
 
   if (duplicate) {
     return jsonNoStore(

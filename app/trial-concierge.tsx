@@ -23,9 +23,13 @@ import {
 import {
   contact as defaultContact,
   programs as defaultPrograms,
+  pricingPlans, type PricingDuration,
   type ContactInfo,
   type ProgramGroup,
 } from "./content";
+
+import { coursePageRoutes } from "./courses/course-routes";
+import { HELP_ME_CHOOSE, bookingPlanLabel } from "./booking";
 
 const DEFAULT_COUNTRY = "US";
 
@@ -85,14 +89,18 @@ export default function TrialConcierge({
   programs = defaultPrograms,
   contact = defaultContact,
   dialCodes,
+  readBookingSelection = false,
 }: {
   programs?: readonly ProgramGroup[];
   contact?: ContactInfo;
   dialCodes: readonly (readonly [string, string])[];
+  readBookingSelection?: boolean;
 }) {
   const [step, setStep] = useState<1 | 2>(1);
   const [activeTrack, setActiveTrack] = useState("");
-  const [course, setCourse] = useState("");
+  const [course, setCourse] = useState(HELP_ME_CHOOSE);
+  const [plan, setPlan] = useState("");
+  const [duration, setDuration] = useState<PricingDuration>(30);
   const [studentGender, setStudentGender] = useState<Gender | "">("");
   const [tutorGender, setTutorGender] = useState<Gender | "">("");
   const [studentAge, setStudentAge] = useState("");
@@ -111,12 +119,27 @@ export default function TrialConcierge({
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [handoff, setHandoff] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<SubmissionSuccess | null>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const courseTriggerRef = useRef<HTMLButtonElement>(null);
   const courseMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!readBookingSelection) return;
+    const params = new URLSearchParams(window.location.search);
+    const chosen = coursePageRoutes.find(c => c.pageSlug === params.get("course"));
+    if (chosen) {
+      setCourse(chosen.title);
+      setActiveTrack(chosen.trackSlug);
+    }
+    const chosenPlan = params.get("plan");
+    if (pricingPlans.some(p => p.id === chosenPlan)) setPlan(chosenPlan!);
+    const minutes = Number(params.get("duration"));
+    if (minutes === 30 || minutes === 45 || minutes === 60) setDuration(minutes);
+  }, [readBookingSelection]);
 
   useEffect(() => {
     if (step === 2 && !phoneRules) {
@@ -208,14 +231,14 @@ export default function TrialConcierge({
   function selectTrack(trackId: string) {
     if (activeTrack !== trackId) {
       setActiveTrack(trackId);
-      setCourse("");
+      setCourse(HELP_ME_CHOOSE);
     }
   }
 
   function handleCoursePick(nextCourse: string) {
     setCourse(nextCourse);
     const owner = programs.find((p) => p.courses.some((c) => c.title === nextCourse));
-    if (owner) setActiveTrack(owner.id);
+    setActiveTrack(owner?.id ?? "");
     setOpenMenu(null);
     courseTriggerRef.current?.focus({ preventScroll: true });
     if (fieldErrors.course) setFieldErrors((prev) => ({ ...prev, course: "" }));
@@ -281,12 +304,23 @@ export default function TrialConcierge({
     }
 
     setSubmitting(true);
+    setHandoff(null);
     setError(null);
     setFieldErrors({});
     setOpenMenu(null);
 
+    const message = [
+      "Assalamu Alaikum! I would like to request two free 30-minute lessons with The Sheikh Academy.",
+      "Name: " + firstName.trim() + " " + lastName.trim(),
+      "Course: " + course,
+      "Preferred tutor: " + tutorGender,
+      "Age: " + studentAge,
+      bookingPlanLabel(plan, duration) && "Preferred plan: " + bookingPlanLabel(plan, duration),
+      note.trim() && "Notes: " + note.trim(),
+    ].filter(Boolean).join("\n");
+
     try {
-      const response = await fetch("/api/trial-requests", {
+      const response = await fetch("/api/trial-requests/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -300,7 +334,7 @@ export default function TrialConcierge({
           whatsapp: phone.national,
           studentAge: Number(studentAge),
           course,
-          note: note.trim(),
+          note: [bookingPlanLabel(plan, duration) && "Preferred plan: " + bookingPlanLabel(plan, duration), note.trim()].filter(Boolean).join("\n").slice(0, 600),
           website,
         }),
       });
@@ -309,6 +343,7 @@ export default function TrialConcierge({
       if (!response.ok || !data.ok) {
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         setError(data.error || "Could not submit your request. Please try again.");
+        if (response.status >= 500) setHandoff(message);
         setSubmitting(false);
         return;
       }
@@ -322,7 +357,8 @@ export default function TrialConcierge({
         emailDelivery: data.emailDelivery || "saved",
       });
     } catch {
-      setError("Network error while sending your request. Please check your connection.");
+      setError("Your request could not be confirmed online. You can contact the academy directly below.");
+      setHandoff(message);
     } finally {
       setSubmitting(false);
     }
@@ -330,8 +366,9 @@ export default function TrialConcierge({
 
   function resetForm() {
     setSubmitted(null);
+    setHandoff(null);
     setActiveTrack("");
-    setCourse("");
+    setCourse(HELP_ME_CHOOSE);
     setStudentAge("");
     setStudentGender("");
     setTutorGender("");
@@ -342,6 +379,8 @@ export default function TrialConcierge({
     setEmail("");
     setWhatsapp("");
     setNote("");
+    setPlan("");
+    setDuration(30);
     setError(null);
     setFieldErrors({});
     setOpenMenu(null);
@@ -432,7 +471,7 @@ export default function TrialConcierge({
           }
         }}
       >
-        <span id="trial-course-value" className={course ? "course-value truncate" : "course-value truncate is-placeholder"}>{course || "Select a course"}</span>
+        <span id="trial-course-value" className={course ? "course-value truncate" : "course-value truncate is-placeholder"}>{course || HELP_ME_CHOOSE}</span>
         <ChevronDown size={16} className="custom-caret" aria-hidden="true" />
       </button>
       {openMenu === "course" && (
@@ -460,6 +499,11 @@ export default function TrialConcierge({
             options[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
           }}
         >
+          <button type="button" role="option" aria-selected={course === HELP_ME_CHOOSE} tabIndex={-1}
+            className={course === HELP_ME_CHOOSE ? "custom-option is-selected" : "custom-option"}
+            onClick={() => handleCoursePick(HELP_ME_CHOOSE)}>
+            <span>{HELP_ME_CHOOSE}</span>{course === HELP_ME_CHOOSE && <Check size={15} aria-hidden="true" />}
+          </button>
           {courseGroups.map((group) => (
             <div key={group.id} className="custom-menu-group" role="group" aria-label={group.title}>
               <div className="custom-menu-heading" aria-hidden="true">{group.title}</div>
@@ -499,7 +543,7 @@ export default function TrialConcierge({
       <div className="concierge-head">
         <div>
           <h3>Book Your Free Trial</h3>
-          <p className="trial-promise"><Gift size={16} aria-hidden="true" />2 free classes · 30 minutes each</p>
+          <p className="trial-promise"><Gift size={16} aria-hidden="true" />2 free classes · 30 minutes each · No card required</p>
         </div>
         <div className="concierge-tabs" role="group" aria-label="Booking steps">
           {([1, 2] as const).map((n) => (
@@ -567,6 +611,22 @@ export default function TrialConcierge({
                 {fieldErrors.studentAge && <span className="field-err">{fieldErrors.studentAge}</span>}
               </div>
             </div>
+
+            {readBookingSelection && (
+              <div className="concierge-group booking-plan-choice">
+                <label htmlFor="booking-plan" className="concierge-field-label">Preferred plan (optional)</label>
+                <div className="booking-plan-row">
+                  <select id="booking-plan" value={plan} onChange={e => setPlan(e.target.value)}>
+                    <option value="">Decide after the trial</option>
+                    {pricingPlans.map(p => <option key={p.id} value={p.id}>{p.name} · {p.classesPerWeek} / week</option>)}
+                  </select>
+                  <select aria-label="Class duration" value={duration} onChange={e => setDuration(Number(e.target.value) as PricingDuration)}>
+                    {[30, 45, 60].map(n => <option key={n} value={n}>{n} min</option>)}
+                  </select>
+                </div>
+                {plan && <span className="booking-plan-summary" role="status">{bookingPlanLabel(plan, duration)}</span>}
+              </div>
+            )}
 
             {([
               ["studentGender", "Student Gender", studentGender, setStudentGender],
@@ -801,6 +861,11 @@ export default function TrialConcierge({
             {error && (
               <div className="concierge-alert" role="alert">
                 {error}
+                {handoff && <div className="booking-handoff">
+                  <p>Your form details are still here. You can share the completed request with the academy using one of these options.</p>
+                  <a className="text-link" href={contact.whatsapp + "?text=" + encodeURIComponent(handoff)} target="_blank" rel="noopener noreferrer">Continue on WhatsApp <ArrowUpRight size={16}/></a>
+                  <a className="text-link" href={"mailto:" + contact.email + "?subject=Free%20trial%20request&body=" + encodeURIComponent(handoff)}>Send by email <ArrowUpRight size={16}/></a>
+                </div>}
               </div>
             )}
 

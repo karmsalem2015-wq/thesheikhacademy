@@ -22,8 +22,10 @@ import SiteFooter from "./site-footer";
 import { MEDIA, mediaSrcSet, mediaUrl } from "./media";
 import ArticleCards from "./article-cards";
 import { getBlogsData, getHomepageData } from "./site-data";
+import { pageMetadata, jsonLd } from "./seo";
 
 export const revalidate = 86400;
+export const metadata = pageMetadata("Online Quran, Arabic & Islamic Studies | The Sheikh Academy", "Learn Quran recitation, Arabic and Islamic studies online with English-speaking teachers. Try two free 30-minute lessons at The Sheikh Academy.", "/");
 
 // Only send the region codes and dial prefixes to the browser.
 const dialCodes = getCountries().map((code) => [code, "+" + getCountryCallingCode(code)] as const);
@@ -270,6 +272,7 @@ export default async function Home() {
         </section>
         <PricingSection durations={pricingDurations} plans={pricingPlans} />
         <ClassSessions sessions={classSessions} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([question,answer])=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))})}}/>
         <section id="faq" className="faq" aria-labelledby="faq-title" data-stage="">
           <div className="shell faq-inner">
             <div className="faq-intro">
@@ -287,7 +290,7 @@ export default async function Home() {
                     {question}
                     <span className="faq-toggle" aria-hidden="true" />
                   </summary>
-                  <p>{answer}</p>
+                  <p>{answer}{question.includes("cost after") && <> <a href="/pricing/" className="text-link">View plans and prices.</a></>}{question.includes("refund") && <> <a href="/refund/" className="text-link">Read our refund policy.</a></>}</p>
                 </details>
               ))}
             </div>
@@ -324,7 +327,7 @@ export default async function Home() {
               <div className="label" data-reveal="up">Contact us</div>
               <h2 id="contact-title" data-reveal="heading" data-delay="1">Ready to <em>start learning?</em></h2>
               <p data-reveal="up" data-delay="2">Choose a course and tell us when you’re free. We’ll arrange two free 30-minute lessons with a teacher who speaks English.</p>
-              <a href="#trial" className="control gold" data-reveal="up" data-delay="3">
+              <a href="/book/" className="control gold" data-reveal="up" data-delay="3">
                 Book a Free Trial <ArrowRight size={19} aria-hidden="true" />
               </a>
               <a className="text-link" href={"mailto:" + contact.email} data-reveal="up" data-delay="4">

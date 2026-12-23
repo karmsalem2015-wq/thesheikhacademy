@@ -62,7 +62,7 @@ function createCachedReader<T>(
  * on-demand invalidation via revalidatePublicContent / updatePublicContentNow).
  */
 export const getSiteSharedData = createCachedReader<SiteSharedData>(
-  "site-shared-v3",
+  "site-shared-v4",
   [CACHE_TAGS.all, CACHE_TAGS.shared, CACHE_TAGS.courses],
   async () => ({
     contact,
@@ -71,7 +71,7 @@ export const getSiteSharedData = createCachedReader<SiteSharedData>(
 );
 
 export const getHomepageData = createCachedReader<HomepageData>(
-  "site-homepage-v6",
+  "site-homepage-v7",
   [
     CACHE_TAGS.all,
     CACHE_TAGS.shared,
@@ -93,7 +93,7 @@ export const getHomepageData = createCachedReader<HomepageData>(
 );
 
 export const getPricingData = createCachedReader<PricingData>(
-  "site-pricing-v4",
+  "site-pricing-v5",
   [
     CACHE_TAGS.all,
     CACHE_TAGS.shared,
@@ -109,7 +109,7 @@ export const getPricingData = createCachedReader<PricingData>(
 );
 
 export const getBlogsData = createCachedReader<BlogsData>(
-  "site-blogs-v5",
+  "site-blogs-v6",
   [
     CACHE_TAGS.all,
     CACHE_TAGS.shared,

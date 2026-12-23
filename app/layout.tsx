@@ -5,6 +5,7 @@ import { BlogMenuProvider } from "./mega-links";
 import { articleGroups } from "./catalog";
 import { articles } from "./articles";
 import ScrollMotion from "./scroll-motion";
+import { siteUrl, socialImage, academySchema, jsonLd } from "./seo";
 
 const body = localFont({
   src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -19,14 +20,17 @@ const display = localFont({
   variable: "--garamond",
 });
 
-const allowIndexing = process.env.NODE_ENV === "production" && process.env.ALLOW_INDEXING === "true";
+const allowIndexing = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
 
 export const metadata: Metadata = {
   title: "Online Quran, Arabic & Islamic Studies | The Sheikh Academy",
   description: "Learn Quran recitation, Arabic and Islamic studies online with English-speaking teachers. Try two free 30-minute lessons at The Sheikh Academy.",
+  metadataBase: new URL(siteUrl),
   robots: { index: allowIndexing, follow: allowIndexing },
+  openGraph: { siteName: "The Sheikh Academy", type: "website", images: [{ url: socialImage, width: 1200, height: 630, alt: "The Sheikh Academy" }] },
+  twitter: { card: "summary_large_image", images: [socialImage] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><ScrollMotion /><BlogMenuProvider value={articleGroups(articles)}>{children}</BlogMenuProvider></body></html>;
+  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd(academySchema)}}/><ScrollMotion /><BlogMenuProvider value={articleGroups(articles)}>{children}</BlogMenuProvider></body></html>;
 }

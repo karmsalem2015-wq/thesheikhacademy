@@ -9,7 +9,8 @@ import {
 } from "lucide-react";
 import { classSessions as defaultSessions, type ClassSession } from "./content";
 import { SiteContext } from "./interactive";
-import { mediaSrcSet, mediaUrl, thumbImageProps } from "./media";
+import { mediaSrcSet, mediaUrl, thumbImageProps, courseImageProps } from "./media";
+import { coursePageRoutes } from "./courses/course-routes";
 
 const STAGE_WIDTHS = [400, 640, 800, 960, 1200] as const;
 const STAGE_SIZES = "(max-width: 1023px) 90vw, min(48vw, 820px)";
@@ -48,8 +49,10 @@ export default function ClassSessions({
   if (!active) return null;
   const clip = active.recording;
 
-  const posterSrc = active.poster || mediaUrl(active.art, 960);
-  const posterSrcSet = active.poster
+  const actualPoster = clip ? clip.webm.replace("/videos/", "/media/lesson-").replace(/\.webm$/, ".webp") : undefined;
+  const courseRoute = coursePageRoutes.find(c => c.title === active.course);
+  const posterSrc = active.poster || actualPoster || courseRoute?.image || mediaUrl(active.art, 960);
+  const posterSrcSet = active.poster || actualPoster || courseRoute
     ? undefined
     : mediaSrcSet(
         active.art,
@@ -87,12 +90,15 @@ export default function ClassSessions({
                   autoPlay
                   playsInline
                   preload="none"
-                  src={clip.webm}
+                  poster={posterSrc}
                   onError={() => {
                     setPlaying(false);
                     setVideoFailed(true);
                   }}
-                />
+                >
+                  <source src={clip.webm.replace(/\.webm$/, ".mp4")} type="video/mp4" />
+                  <source src={clip.webm} type="video/webm" />
+                </video>
               ) : (
                 <>
                   <img
@@ -190,7 +196,9 @@ export default function ClassSessions({
             <div className="playlist-items">
               {sessions.map((item, i) => {
                 const isActive = i === activeIndex;
-                const thumb = thumbImageProps(item.art);
+                const route = coursePageRoutes.find(c => c.title === item.course);
+                const thumb = route ? courseImageProps(route.pageSlug, true) : thumbImageProps(item.art);
+                const lessonThumb = item.recording?.webm.replace("/videos/", "/media/lesson-").replace(/\.webm$/, "-220.webp");
                 return (
                   <button
                     key={item.id}
@@ -202,8 +210,8 @@ export default function ClassSessions({
                   >
                     <span className="playlist-thumb">
                       <img
-                        src={item.poster || thumb.src}
-                        srcSet={item.poster ? undefined : thumb.srcSet}
+                        src={lessonThumb || item.poster || thumb.src}
+                        srcSet={lessonThumb || item.poster ? undefined : thumb.srcSet}
                         sizes="96px"
                         width={thumb.width}
                         height={thumb.height}

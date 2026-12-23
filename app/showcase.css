@@ -112,3 +112,6 @@
   .track[data-dock] button:hover .film{box-shadow:0 0 0 1px #ffdf98,0 10px 24px #001510aa,0 0 17px #eab54640}
   .track[data-dock] button:hover{color:#ffdf98}
 }
+
+/* Keep the entire mobile course label strip inside the dark hero footer. */
+@media(max-width:767px){.hero{--foot:7.5rem}.reel{padding-bottom:1.25rem}.track{padding-bottom:.25rem}.track button{min-height:86px}}

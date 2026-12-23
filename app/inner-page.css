@@ -49,9 +49,9 @@
 .catalog-card .eyebrow{color:#8c5c16;letter-spacing:.12em;font-size:.875rem}
 .catalog-card h2{font-size:clamp(1.45rem,1.8vw,1.75rem);margin-top:.5rem}
 .catalog-card p{line-height:1.65;color:#486256;margin:.75rem 0 1.25rem;font-size:.95rem}
-.catalog-card button{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dedfd2;min-height:48px;padding-top:1rem;width:100%;font-weight:750;margin-top:auto;font-size:.925rem;text-align:left}
-.catalog-card button svg{border-radius:50%;color:var(--gold);background:var(--green);width:32px;height:32px;padding:7px;transition:background .2s,color .2s}
-.catalog-card button:hover svg{background:var(--gold);color:var(--green)}
+.catalog-card .catalog-details{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dedfd2;min-height:48px;padding-top:1rem;width:100%;font-weight:750;margin-top:auto;font-size:.925rem;text-align:left}
+.catalog-card .catalog-details svg{border-radius:50%;color:var(--gold);background:var(--green);width:32px;height:32px;padding:7px;transition:background .2s,color .2s}
+.catalog-card .catalog-details:hover svg{background:var(--gold);color:var(--green)}
 .empty-results{text-align:center;padding:2rem 0}
 .empty-results button{margin-top:1.5rem;height:46px}
 @media(max-width:1199px){
@@ -151,3 +151,31 @@
 @media(max-width:359px){
   .academy-intro-actions{grid-template-columns:1fr}
 }
+
+/* Approved booking and contact layouts, sharing the existing glass form. */
+.booking-page{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.booking-page .concierge-card{min-width:0;width:100%}
+.booking-info{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.booking-info .label{justify-content:flex-start}
+.booking-benefits{display:grid;gap:1rem;list-style:none;padding:0;margin:.5rem 0}
+.booking-benefits li{display:flex;gap:1rem;align-items:flex-start;border-bottom:1px solid #e1ded0;padding:0 0 1rem}
+.booking-benefits li svg{flex:none;color:#94661e;width:24px;height:24px}
+.booking-benefits p{margin:.35rem 0;color:#486256;line-height:1.6}
+.booking-plan-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+.booking-plan-row select{min-width:0;max-width:100%;border:1px solid #d8dacc;border-radius:.65rem;padding:.65rem;background:#fff;color:var(--green);font:inherit}
+.booking-plan-summary{font-size:.875rem;color:var(--green);font-weight:700}
+.track-intro{max-width:48rem;color:inherit;line-height:1.65;margin-top:.5rem;font-size:.95rem}
+.catalog-cta{background:linear-gradient(150deg,#f9f3de,#f8f9f3);min-height:240px;justify-content:center}
+.catalog-cta>div{justify-content:center;gap:.5rem}
+.catalog-cta h2{margin-top:0}
+.contact-form-wrap{margin-top:clamp(2rem,5vw,4rem)}
+@media(max-width:767px){.booking-page{grid-template-columns:1fr}.booking-info{gap:.75rem}.booking-plan-row{gap:.375rem}.booking-plan-row select{font-size:.875rem;padding-inline:.45rem}}
+.not-found-page{text-align:center;padding-block:clamp(3rem,9vw,7rem)}
+.not-found-page .eyebrow{text-align:center;justify-content:center}
+.not-found-page .contact-lead{margin-inline:auto;max-width:38rem}
+.not-found-actions{display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+@media(max-width:480px){.not-found-actions{display:grid;grid-template-columns:1fr;max-width:20rem;margin-inline:auto}.not-found-actions .control{width:100%}}
+
+.policy-content{max-width:780px;display:grid;gap:1.25rem}.policy-content section{padding:1.25rem 0;border-bottom:1px solid var(--line)}.policy-content h2{margin:0 0 .7rem}.policy-content p{line-height:1.8;color:#425c51}.contact-options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:767px){.contact-options{grid-template-columns:1fr}}
+
+@media(min-width:768px){.booking-route .booking-info{grid-column:1;grid-row:1}.booking-route .concierge-card{grid-column:2;grid-row:1}}

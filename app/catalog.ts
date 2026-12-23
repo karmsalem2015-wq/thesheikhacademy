@@ -1,6 +1,7 @@
 import type { SceneArt } from "./media";
 import type { ProgramGroup } from "./content";
 import type { ArticleItem } from "./articles";
+import { coursePageHref } from "./courses/course-routes";
 
 type Detail = { art: Exclude<SceneArt,"hero">; description: string };
 export const courseDetails: Record<string, Detail> = {
@@ -31,7 +32,7 @@ export function courseGroups(programs: readonly ProgramGroup[]): MenuGroup[] {
   return programs.map(p => ({
     title:p.title, href:`/courses/${p.id}/`,
     links:p.courses.map(c => ({
-      title:c.title, href:`/courses/${p.id}/#${c.slug}`, art:courseDetails[c.slug]?.art ?? p.art,
+      title:c.title, href:coursePageHref(c.slug), art:courseDetails[c.slug]?.art ?? p.art,
     })),
   }));
 }

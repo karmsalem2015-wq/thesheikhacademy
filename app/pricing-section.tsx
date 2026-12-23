@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useState } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -17,7 +17,7 @@ import {
   type PricingDuration,
   type PricingPlan,
 } from "./content";
-import { SiteContext } from "./interactive";
+import { bookingHref } from "./booking";
 
 const PLAN_ICONS = {
   starter: Library,
@@ -30,26 +30,30 @@ export default function PricingSection({
   durations = defaultDurations,
   plans = defaultPlans,
   standalone = false,
+  courseSlug, recommendedFrequency, currentPricesOnly = false,
 }: {
   durations?: readonly PricingDuration[];
   plans?: readonly PricingPlan[];
   standalone?: boolean;
+  courseSlug?: string;
+  recommendedFrequency?: number;
+  currentPricesOnly?: boolean;
 }) {
   const [duration, setDuration] = useState<PricingDuration>(30);
-  const { openTrial } = useContext(SiteContext);
   const Heading = standalone ? "h1" : "h2";
+  const PlanHeading = standalone ? "h2" : "h3";
 
   return (
     <section id="pricing" className={standalone ? "pricing-band is-standalone" : "pricing-band"} data-stage="">
       <div className="shell pricing-inner">
         <div className="pricing-header">
-          <div className="label" data-reveal="up">Pricing plans</div>
+          <div className="label" data-reveal="up">{courseSlug ? "Plans" : "Pricing plans"}</div>
           <Heading data-reveal="heading" data-delay="1">
-            Choose Your <em>Plan</em>
+            {courseSlug ? <>Plans for <em>this course</em></> : <>Choose Your <em>Plan</em></>}
           </Heading>
           <p className="pricing-sub" data-reveal="up" data-delay="2">
             Select the perfect plan based on class duration and weekly frequency. Start with 2 free
-            trial lessons first.
+            trial lessons first.{courseSlug && recommendedFrequency ? ` A suggested starting pace is ${recommendedFrequency} classes per week, adjusted with your teacher.` : ""}
           </p>
 
           <div className="duration-bar" role="tablist" aria-label="Class duration" data-reveal="up" data-delay="3">
@@ -77,7 +81,6 @@ export default function PricingSection({
             const Icon = PLAN_ICONS[plan.id];
             const tier = plan.prices[duration];
             const classesWord = plan.classesPerWeek === 1 ? "CLASS" : "CLASSES";
-            const summaryLabel = `${plan.name} Plan (${plan.classesPerWeek} ${plan.classesPerWeek === 1 ? "class" : "classes"}/wk · ${duration} min · $${tier.monthly}/mo)`;
 
             return (
               <article
@@ -98,7 +101,7 @@ export default function PricingSection({
                     <Icon size={19} strokeWidth={1.75} />
                   </span>
                   <div className="plan-title">
-                    <h3>{plan.name}</h3>
+                    <PlanHeading>{plan.name}</PlanHeading>
                     <span>
                       {plan.classesPerWeek} {classesWord} / WEEK
                     </span>
@@ -112,7 +115,7 @@ export default function PricingSection({
                     <span className="plan-period">/mo</span>
                   </div>
                   <div className="plan-meta">
-                    {tier.compareAt && plan.saveLabel ? (
+                    {!currentPricesOnly && tier.compareAt && plan.saveLabel ? (
                       <>
                         <s className="plan-compare">${tier.compareAt}</s>
                         <span className="plan-save">{plan.saveLabel}</span>
@@ -132,7 +135,7 @@ export default function PricingSection({
                     <Clock size={15} strokeWidth={1.9} aria-hidden="true" />
                     <span>{duration}-min sessions</span>
                   </li>
-                  {plan.features.map((feat) => (
+                  {(currentPricesOnly ? ["One-to-one live lessons", "Flexible scheduling"] : plan.features).map((feat) => (
                     <li key={feat}>
                       <CheckCircle2 size={15} strokeWidth={1.8} aria-hidden="true" />
                       <span>{feat}</span>
@@ -140,14 +143,13 @@ export default function PricingSection({
                   ))}
                 </ul>
 
-                <button
-                  type="button"
+                <a
+                  href={bookingHref(courseSlug, plan.id, duration)}
                   className={plan.popular ? "plan-cta is-gold" : "plan-cta"}
-                  onClick={() => openTrial("", summaryLabel)}
                 >
                   <span>{plan.ctaLabel}</span>
                   <ArrowRight size={17} aria-hidden="true" />
-                </button>
+                </a>
               </article>
             );
           })}

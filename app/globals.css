@@ -92,12 +92,12 @@ article:hover img {transform:scale(1.045)}
 .program-heading h3{margin:0;color:#fffcf3;font-size:1.3125rem;line-height:1.15;font-weight:600;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,16,11,.65)}
 .program-heading span{display:block;margin-top:.125rem;color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;text-shadow:0 1px 6px rgba(0,16,11,.65)}
 .course-list {padding:.5rem .75rem;flex:1;display:flex;flex-direction:column}
-.course-list button {display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;min-height:44px;padding-inline:.75rem;border-radius:.6rem;font-size:.875rem;text-align:left;font-weight:600;color:var(--green);position:relative}
-.course-list button+button:before{content:"";position:absolute;top:0;inset-inline:.75rem;height:1px;background:rgba(8,58,44,.09);transition:opacity .2s}
-.course-list button:hover{color:#7a5011;background:rgba(8,58,44,.045)}
-.course-list button:hover:before,.course-list button:hover+button:before{opacity:0}
+.course-list a {display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;min-height:44px;padding-inline:.75rem;border-radius:.6rem;font-size:.875rem;text-align:left;font-weight:600;color:var(--green);position:relative}
+.course-list a+a:before{content:"";position:absolute;top:0;inset-inline:.75rem;height:1px;background:rgba(8,58,44,.09);transition:opacity .2s}
+.course-list a:hover{color:#7a5011;background:rgba(8,58,44,.045)}
+.course-list a:hover:before,.course-list a:hover+a:before{opacity:0}
 .course-list svg,.text-link svg {color:#8c5d17;transition:transform .25s ease,color .2s}
-.course-list button:hover svg{transform:translate(2px,-2px);color:#7a5011}
+.course-list a:hover svg{transform:translate(2px,-2px);color:#7a5011}
 .program-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:44px;padding-inline:1.5rem;border-top:1px solid rgba(8,58,44,.08);background:linear-gradient(90deg,rgba(8,58,44,.04),rgba(232,178,68,.09));color:var(--green);font-size:.875rem;font-weight:700}
 .program-foot svg{color:#8c5d17;transition:transform .25s ease}
 .program-foot:hover{color:#7a5011;background:linear-gradient(90deg,rgba(8,58,44,.06),rgba(232,178,68,.18))}
@@ -228,7 +228,7 @@ article:hover img {transform:scale(1.045)}
 .contact-copy .text-link svg {color:#885b17}
 .closing {background:linear-gradient(90deg,#00281b80,#002519eb 50%,#00281b80),var(--pattern-bg) center/cover}
 .closing p {color:#fff;margin-bottom:2rem}
-.whatsapp {z-index:10;position:fixed;bottom:var(--wa-desktop-bottom,clamp(5.5rem,20svh,14rem));right:calc(max(6vw,(100% - 1680px)/4) - 28px);width:56px;height:56px;border:1px solid #ffffffa6;background:#17b965;color:white;box-shadow:0 8px 24px #012d2044;border-radius:50%;display:grid;place-items:center}
+.whatsapp {z-index:10;position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));right:calc(max(6vw,(100% - 1680px)/4) - 28px);width:56px;height:56px;border:1px solid #ffffffa6;background:#17b965;color:white;box-shadow:0 8px 24px #012d2044;border-radius:50%;display:grid;place-items:center}
 .whatsapp:hover{transform:scale(1.08)}
 body:has(dialog[open]) {overflow:hidden}
 dialog {margin:auto;max-height:90dvh;border-radius:1.25rem;width:min(92%,30rem);background:var(--paper);color:var(--green)}
@@ -421,7 +421,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .plan-card[data-tier=intensive] .plan-icon{color:#cbb5f7;background:rgba(156,122,226,.18);border-color:rgba(203,181,247,.36)}
 .plan-card[data-tier=premium] .plan-icon{color:#ffd87c;background:rgba(232,168,56,.18);border-color:rgba(255,216,124,.42)}
 .plan-title{min-width:0}
-.plan-title h3{margin:0;color:#fffcf3;font-size:1.3125rem;line-height:1.15;font-weight:600}
+.plan-title :is(h2,h3){margin:0;color:#fffcf3;font-size:1.3125rem;line-height:1.15;font-weight:600}
 .plan-title span{display:block;margin-top:.125rem;color:#b8d1c2;font-size:.75rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
 .plan-price-block{margin-top:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.10)}
 .plan-price{display:flex;align-items:baseline;gap:.25rem;line-height:1}
@@ -608,7 +608,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   header nav .mobile-menu-cta:hover {color:#102f21}
   header nav .mobile-menu-cta:hover svg {transform:translateX(3px)}
   .mobile-menu-note {color:#cfe2d7;font-size:.75rem;font-weight:500;letter-spacing:.02em;text-align:center}
-  .whatsapp {left:1rem;right:auto;bottom:calc(10svh + env(safe-area-inset-bottom,0px));width:50px;height:50px}
+  .whatsapp {left:1rem;right:auto;bottom:calc(.875rem + env(safe-area-inset-bottom,0px));width:50px;height:50px}
   .whatsapp svg {width:27px;height:27px}
   .hero-content p {max-width:45vw}
   .hero-art {object-position:48% center}
@@ -715,7 +715,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   .program-heading h3 {font-size:1.3125rem}
   .course-list {padding:.5rem .75rem}
   .program-foot {padding-inline:1.5rem}
-  .whatsapp {left:.875rem;right:auto;bottom:calc(10svh + env(safe-area-inset-bottom,0px));width:48px;height:48px}
+  .whatsapp {left:.875rem;right:auto;bottom:calc(.875rem + env(safe-area-inset-bottom,0px));width:48px;height:48px}
   .whatsapp svg {width:26px;height:26px}
   .trial-box {padding:1.5rem}
   .faq-inner,.contact-inner {grid-template-columns:1fr;gap:1.5rem}
@@ -788,3 +788,5 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 
 
 
+
+.booking-handoff{display:grid;gap:.5rem;margin-top:.65rem}.booking-handoff p{font-size:.875rem;line-height:1.5}.booking-handoff .text-link{font-size:.875rem;font-weight:750;color:inherit;text-decoration:underline}.booking-handoff .text-link svg{color:inherit}

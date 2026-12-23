@@ -19,14 +19,16 @@ export default function Benefits(){
     let clean:(()=>void)|undefined;
     let loading=false, visible=false, stopped=false;
     async function draw(){
-      if(loading || clean || !visible || stopped)return;
+      if(loading || clean || !visible || stopped || reduced.matches)return;
       loading=true;
-      const {default:lottie}=await import("lottie-web/build/player/lottie_light");
+      const module=await import("lottie-web/build/player/lottie_light").catch(()=>null);
+      if(!module){loading=false;return;}
+      const lottie=module.default;
       loading=false;
       if(stopped||!visible)return;
       const cleanup=Array.from(root.querySelectorAll<HTMLElement>(".benefit")).map((item,index)=>{
         const target=item.querySelector<HTMLElement>(".drawing")!;
-        const animation=lottie.loadAnimation({container:target,renderer:"svg",animationData:iconData(index),autoplay:false,loop:true});
+        const animation=lottie.loadAnimation({container:target,renderer:"svg",animationData:iconData(index),autoplay:false,loop:false});
         const play=()=>{if(!reduced.matches)animation.goToAndPlay(0,true)};
         item.classList.add("ready");
         const timer=setTimeout(play,index*110);
@@ -39,6 +41,7 @@ export default function Benefits(){
       if(visible) void draw();
       else {clean?.();clean=undefined}
     }
+    if (typeof IntersectionObserver === "undefined") return;
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.1});
     observer.observe(root);
     const adjust=()=>{clean?.();clean=undefined;sync()};

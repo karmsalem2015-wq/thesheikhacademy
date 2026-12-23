@@ -9,11 +9,13 @@ import {
   type ProgramGroup,
 } from "./content";
 import { courseGroups } from "./catalog";
+import { bookingHref } from "./booking";
+import { coursePageHref } from "./courses/course-routes";
 import { MegaLinks, type Panel } from "./mega-links";
 import { MEDIA, cardImageProps, mediaSrcSet, mediaUrl } from "./media";
 
 interface SiteContextValue {
-  openTrial: (course?: string, plan?: string) => void;
+  openTrial: (course?: string, plan?: string, duration?: number) => void;
   contact: ContactInfo;
   programs: readonly ProgramGroup[];
 }
@@ -33,119 +35,30 @@ export function TrialProvider({
   contact?: ContactInfo;
   programs?: readonly ProgramGroup[];
 }) {
-  const modal = useRef<HTMLDialogElement>(null);
-  const [course, setCourse] = useState("");
-  const [plan, setPlan] = useState("");
-  const [name, setName] = useState("");
-  const [time, setTime] = useState("");
-  const message = encodeURIComponent(
-    "Hello The Sheikh Academy! " +
-      (name.trim() ? "My name is " + name.trim() + ". " : "") +
-      "I’d like to arrange two free 30-minute lessons" +
-      (course ? " in " + course : "") +
-      (plan ? " (interested in " + plan + ")" : "") +
-      "." +
-      (time.trim() ? " My preferred time is " + time.trim() + "." : ""),
-  );
-
   return (
-    <SiteContext.Provider
-      value={{
-        openTrial: (selection = "", selectedPlan = "") => {
-          setCourse(selection);
-          setPlan(selectedPlan);
-          modal.current?.showModal();
-        },
-        contact,
-        programs,
-      }}
-    >
+    <SiteContext.Provider value={{
+      openTrial: (course, plan, duration) => window.location.assign(bookingHref(course, plan, duration)),
+      contact, programs,
+    }}>
       {children}
-      <dialog
-        ref={modal}
-        aria-labelledby="trial-title"
-        onClick={(e) => {
-          if (e.target === modal.current) modal.current.close();
-        }}
-      >
-        <div className="trial-box grid gap-4">
-          <button className="close" aria-label="Close" onClick={() => modal.current?.close()}>
-            <X />
-          </button>
-          <h2 id="trial-title">Book a Free Trial</h2>
-          <p>Request two free 30-minute lessons. Our team will confirm your times with you.</p>
-          {plan && (
-            <div className="trial-plan-chip">
-              Selected plan: <strong>{plan}</strong>
-            </div>
-          )}
-          <label>
-            Your name
-            <input
-              autoComplete="given-name"
-              placeholder="Student or parent"
-              value={name}
-              maxLength={70}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
-          <label>
-            Course
-            <select value={course} onChange={(e) => setCourse(e.target.value)}>
-              <option value="">Help me choose</option>
-              {programs.map((p) => (
-                <optgroup key={p.id} label={p.title}>
-                  {p.courses.map((c) => (
-                    <option key={c.slug}>{c.title}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <label>
-            Preferred time and time zone
-            <input
-              placeholder="e.g. Saturday mornings, London"
-              value={time}
-              maxLength={110}
-              onChange={(e) => setTime(e.target.value)}
-            />
-          </label>
-          <a
-            className="control gold"
-            href={contact.whatsapp + "?text=" + message}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Continue on WhatsApp <ArrowUpRight size={18} />
-          </a>
-          <a
-            className="text-link mx-auto"
-            href={"mailto:" + contact.email + "?subject=Free%20trial%20request&body=" + message}
-          >
-            Request by email instead
-          </a>
-        </div>
-      </dialog>
     </SiteContext.Provider>
   );
 }
 
 export function TrialButton({ compact = false, course, icon = "arrow" }: { compact?: boolean; course?: string; icon?: "arrow" | "calendar" }) {
-  const { openTrial } = useContext(SiteContext);
   return (
-    <button
+    <a
       className={"control pf-control gold" + (compact ? " header-cta" : "")}
-      onClick={() => openTrial(course)}
+      href={bookingHref(course)}
     >
       {icon === "calendar" ? <CalendarCheck size={18} aria-hidden="true" /> : null}
       Book a Free Trial
       {icon === "arrow" && (compact ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={19} aria-hidden="true" />)}
-    </button>
+    </a>
   );
 }
 
-export function Header({ course, page }: { course?: string; page?: "pricing" | "blogs" | "about" | "contact" | "courses" }) {
+export function Header({ course, page }: { course?: string; page?: "pricing" | "blogs" | "about" | "contact" | "courses" | "book" }) {
   const { openTrial, programs } = useContext(SiteContext);
   const [menu, setMenu] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -274,16 +187,13 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
             </a>
           </div>
           <div className="mobile-menu-foot">
-            <button
-              type="button"
+            <a
+              href={bookingHref(course)}
               className="control pf-control gold mobile-menu-cta"
-              onClick={() => {
-                reset();
-                openTrial(course);
-              }}
+              onClick={reset}
             >
               Book a Free Trial <ArrowRight size={19} aria-hidden="true" />
-            </button>
+            </a>
             <span className="mobile-menu-note">2 free 30-min classes &bull; No card required</span>
           </div>
         </nav>
@@ -343,24 +253,16 @@ export function Programs() {
             </div>
             <div className="course-list">
               {p.courses.map((c) => (
-                <button
-                  key={c.slug}
-                  aria-label={"Request a trial for " + c.title}
-                  onClick={() => openTrial(c.title)}
-                >
+                <a key={c.slug} href={coursePageHref(c.slug)} aria-label={"Explore " + c.title}>
                   <span>{c.title}</span>
-                  <ArrowUpRight size={16} />
-                </button>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
               ))}
             </div>
-            <button
-              className="program-foot"
-              aria-label={"Try two free lessons in " + p.title}
-              onClick={() => openTrial(p.courses[0]?.title)}
-            >
+            <a href="/book/" className="program-foot">
               <span>Try 2 free lessons</span>
-              <ArrowRight size={16} />
-            </button>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </article>
         );
       })}
@@ -370,49 +272,41 @@ export function Programs() {
 
 export function Whatsapp() {
   const { contact } = useContext(SiteContext);
-  const linkRef = useRef<HTMLAnchorElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = linkRef.current;
-    if (!el) return;
-    const desktopMq = window.matchMedia("(min-width: 1024px)");
-    const remote = document.querySelector<HTMLElement>("#home .remote");
-
-    const syncDesktopHeight = () => {
-      const target = document.querySelector<HTMLElement>("#home .remote");
-      if (!desktopMq.matches || !target) {
-        el.style.removeProperty("--wa-desktop-bottom");
-        return;
-      }
-      const r = target.getBoundingClientRect();
-      const remoteCenterDocY = r.top + window.scrollY + r.height / 2;
-      const waH = el.offsetHeight || 56;
-      const rawBottom = Math.round(window.innerHeight - remoteCenterDocY - waH / 2);
-      const clamped = Math.max(40, Math.min(rawBottom, Math.round(window.innerHeight * 0.42)));
-      el.style.setProperty("--wa-desktop-bottom", `${clamped}px`);
-    };
-
-    syncDesktopHeight();
-    const raf = window.requestAnimationFrame(syncDesktopHeight);
-    document.fonts?.ready.then(syncDesktopHeight);
-    const ro = remote ? new ResizeObserver(syncDesktopHeight) : null;
-    if (remote && ro) ro.observe(remote);
-    const hero = document.getElementById("home");
-    if (hero && ro) ro.observe(hero);
-    window.addEventListener("resize", syncDesktopHeight, { passive: true });
-    desktopMq.addEventListener("change", syncDesktopHeight);
-
+    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner");
+    const footer = document.getElementById("footer");
+    let frame = 0;
+    function sync() {
+      frame = 0;
+      const heroRect = hero?.getBoundingClientRect();
+      const footerRect = footer?.getBoundingClientRect();
+      const afterHero = heroRect ? heroRect.bottom <= 0 : window.scrollY > 140;
+      const footerVisible = Boolean(footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0);
+      setVisible(afterHero && !footerVisible);
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : undefined;
+    if (hero) observer?.observe(hero);
+    if (footer) observer?.observe(footer);
     return () => {
-      window.cancelAnimationFrame(raf);
-      ro?.disconnect();
-      window.removeEventListener("resize", syncDesktopHeight);
-      desktopMq.removeEventListener("change", syncDesktopHeight);
+      if (frame) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
+  if (!visible) return null;
+
   return (
     <a
-      ref={linkRef}
       className="whatsapp"
       href={contact.whatsapp}
       target="_blank"

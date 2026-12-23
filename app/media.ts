@@ -145,3 +145,11 @@ export function pickScenePreloadUrl(
   const chosen = widths.find((w) => w >= target) ?? widths[widths.length - 1];
   return mediaUrl(art, chosen);
 }
+
+/** Independently authored course images. Small derivatives stop thumbnails downloading card-size art. */
+export function courseImageProps(pageSlug: string, thumbnail = false) {
+  const base = "/media/course-" + pageSlug;
+  return thumbnail
+    ? { src: base + "-220.webp", srcSet: base + "-220.webp 220w, " + base + "-320.webp 320w", sizes: THUMB_SIZES, width: 320, height: 180 }
+    : { src: base + ".webp", srcSet: base + "-320.webp 320w, " + base + "-640.webp 640w, " + base + ".webp 768w", sizes: CARD_SIZES, width: 768, height: 432 };
+}

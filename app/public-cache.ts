@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag, updateTag } from "next/cache";
+import { coursePageRoutes, coursePageHref } from "./courses/course-routes";
 
 /**
  * Default background ISR safety net (24 hours).
@@ -30,15 +31,15 @@ const CHANGE_TARGETS = {
   },
   pricing: {
     tags: [CACHE_TAGS.pricing],
-    paths: ["/", "/pricing"],
+    paths: ["/", "/pricing", "/book"],
   },
   article: {
     tags: [CACHE_TAGS.blogs],
-    paths: ["/", "/blogs"],
+    paths: ["/", "/blogs", "/sitemap.xml"],
   },
   course: {
     tags: [CACHE_TAGS.courses, CACHE_TAGS.homepage, CACHE_TAGS.shared],
-    paths: ["/", "/pricing", "/blogs"],
+    paths: ["/", "/pricing", "/blogs", "/courses", "/book", "/contact", "/sitemap.xml"],
   },
   shared: {
     tags: [
@@ -100,7 +101,9 @@ function collectTargets(change: CacheChangeKind, options?: RevalidateOptions) {
       paths.add(`/${slug}`);
     } else if (change === "course") {
       tags.add(courseTag(slug));
-      paths.add(`/${slug}`);
+      paths.add(coursePageHref(slug));
+      const route = coursePageRoutes.find(c => c.id === slug || c.pageSlug === slug);
+      if (route) paths.add(`/courses/${route.trackSlug}/`);
     }
   }
 

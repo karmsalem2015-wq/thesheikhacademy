@@ -48,14 +48,14 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
             <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={17} aria-hidden="true" />Chat on WhatsApp
             </a>
-            <a className="control gold" href="/#trial">
+            <a className="control gold" href="/book/">
               Book a Free Trial <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
         <div className="footer-base" data-reveal="fade" data-delay="4">
           <span>© {new Date().getFullYear()} The Sheikh Academy</span>
-          <a href="/#faq">FAQs</a>
+          <div className="footer-legal"><a href="/#faq">FAQs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refund/">Refunds</a></div>
           <a className="footer-top" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </div>
