@@ -678,7 +678,7 @@ export default function TrialConcierge({
                     }}
                   >
                     {currentCountry && <CountryFlag code={currentCountry.code} />}
-                    <span className="country-name truncate">{currentCountry?.name ?? "Select country"}</span>
+                    <span className="country-name truncate" title={currentCountry?.name}>{currentCountry?.code === "US" ? "USA" : currentCountry?.name ?? "Select country"}</span>
                     <span className="option-dial">{currentCountry?.dial}</span>
                     <ChevronDown size={16} className="custom-caret" aria-hidden="true" />
                   </button>

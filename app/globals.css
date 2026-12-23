@@ -337,7 +337,12 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .country-menu .custom-option{min-height:44px}
 .country-menu .custom-search{flex-shrink:0}
 .country-menu .custom-menu-scroll{overscroll-behavior:contain}
-.custom-select[data-dropdown="country"] .custom-trigger{padding-inline:.625rem;gap:.45rem}
+.custom-select[data-dropdown="country"]{min-width:0;width:100%}
+.custom-select[data-dropdown="country"] .custom-trigger{min-width:0;max-width:100%;overflow:hidden;padding-inline:.625rem;gap:.45rem}
+.custom-select[data-dropdown="country"] .custom-trigger .country-name{flex:1 1 0%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;overflow-wrap:normal}
+.concierge-phone-grid>.concierge-group{min-width:0;grid-template-columns:minmax(0,1fr)}
+.concierge-phone-grid>.concierge-field{min-width:0;grid-template-columns:minmax(0,1fr)}
+.concierge-phone-grid .phone-input-wrap{min-width:0;width:100%}
 .custom-empty{padding:.75rem;text-align:center;color:#b8d1c2;font-size:.875rem}
 .concierge-card label{display:grid;gap:.375rem;font-size:.875rem;font-weight:600;color:#eef6f1}
 .concierge-card label.concierge-field-label{display:inline-flex;align-items:center;gap:.375rem}
@@ -681,7 +686,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   .concierge-card{padding:1.25rem;border-radius:1.5rem}
   .concierge-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
   .concierge-ticket{grid-template-columns:1fr}
-  .concierge-phone-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .concierge-phone-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .trial-course-row{grid-template-columns:minmax(0,1.35fr) minmax(6.25rem,1fr);gap:.5rem}
   .trial-course-row .concierge-field-label,.concierge-duo .concierge-field-label,.concierge-duo label{font-size:.8125rem}
   .concierge-card .concierge-duo input{padding-inline:.55rem;font-size:.875rem}
