@@ -11,7 +11,7 @@
   position:absolute;
   inset:0;
   z-index:-1;
-  background:var(--pattern-bg) center/740px auto;
+  background:var(--pattern-bg) center/cover no-repeat;
   mask-image:linear-gradient(90deg,black,rgba(0,0,0,.55) 45%,rgba(0,0,0,.55) 55%,black);
   mix-blend-mode:screen;
   opacity:.48;
@@ -81,6 +81,11 @@
   .footer-base {padding-right:0}
 }
 @media (max-width:639px) {
+  .site-footer::before {
+    background:url('/media/footer-pattern.svg') center/100% 100% no-repeat;
+    opacity:.28;
+    mask-image:none;
+  }
   .footer-grid {gap:1.25rem .875rem;padding-block:2rem 1.5rem;font-size:.875rem}
   .footer-identity,.footer-help {grid-column:1/-1}
   .footer-group[role="navigation"] {width:100%;max-width:10rem;justify-self:center}

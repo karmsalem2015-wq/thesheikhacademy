@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <g id="star" fill="none" stroke-linejoin="round">
+      <path d="M0-17 6-6 17 0 6 6 0 17-6 6-17 0-6-6Z" />
+      <path d="M-12-12 0-8 12-12 8 0 12 12 0 8-12 12-8 0Z"/>
+    </g>
+    <g id="octagon" fill="none" stroke-linejoin="round">
+      <path d="M-7-16H7L16-7V7L7 16H-7L-16 7V-7Z"/>
+      <path d="M-6-12H6L12-6V6L6 12H-6L-12 6V-6Z"/>
+    </g>
+    <pattern id="geometry" width="80" height="64" patternUnits="userSpaceOnUse">
+      <g stroke="#468c75" stroke-width="1.15" opacity=".84">
+        <use href="#star" x="0" y="0"/><use href="#star" x="80" y="0"/>
+        <use href="#star" x="0" y="64"/><use href="#star" x="80" y="64"/>
+        <use href="#star" x="40" y="32"/>
+        <use href="#octagon" x="40" y="0"/><use href="#octagon" x="40" y="64"/>
+        <use href="#octagon" x="0" y="32"/><use href="#octagon" x="80" y="32"/>
+        <path d="M16 16 24 8 32 16 24 24ZM48 16 56 8 64 16 56 24ZM16 48 24 40 32 48 24 56ZM48 48 56 40 64 48 56 56Z" fill="none"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#geometry)"/>
+</svg>
