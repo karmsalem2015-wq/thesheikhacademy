@@ -14,7 +14,7 @@
   background:var(--pattern-bg) center/cover no-repeat;
   mask-image:linear-gradient(90deg,black,rgba(0,0,0,.55) 45%,rgba(0,0,0,.55) 55%,black);
   mix-blend-mode:screen;
-  opacity:.18;
+  opacity:.13;
 }
 .footer-grid {
   display:grid;
@@ -35,6 +35,7 @@
 .footer-identity p {max-width:32ch;margin:.5rem 0 1rem;line-height:1.7}
 .footer-desc-mobile{display:none}
 .footer-social {display:flex;gap:.625rem}
+.footer-social-mobile {display:none}
 .footer-social a {
   width:44px;
   justify-content:center;
@@ -84,7 +85,7 @@
 @media (max-width:639px) {
   .site-footer::before {
     background:var(--pattern-bg) center/cover no-repeat;
-    opacity:.18;
+    opacity:.13;
     mask-image:none;
   }
   .footer-grid {gap:1.25rem .875rem;padding-block:2rem 1.5rem;font-size:.875rem}
@@ -92,13 +93,20 @@
   .footer-group[role="navigation"] {width:100%;max-width:10rem;justify-self:center}
   .footer-group[role="navigation"] a {width:100%}
   .footer-group[role="navigation"] h2 {white-space:nowrap}
-  .footer-identity {display:grid;grid-template-columns:clamp(58px,18vw,76px) minmax(0,1fr);grid-template-areas:"brand description" "social social";align-items:center;gap:.55rem .65rem;text-align:left;position:relative;padding-bottom:1rem}
+  .footer-identity {display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"brand description";align-items:center;gap:.55rem .65rem;text-align:left;position:relative;padding-bottom:1rem}
   .footer-identity::after {display:block;bottom:0}
   .footer-logo {grid-area:brand;margin:0;width:100%}
   .footer-identity p {grid-area:description;margin:0;max-width:none;font-size:.875rem;line-height:1.5}
   .footer-desc-desktop{display:none}
   .footer-desc-mobile{display:block}
-  .footer-social {grid-area:social;justify-content:center}
+  .footer-identity .footer-social {display:none}
+  .footer-help .footer-whatsapp-text {display:none}
+  .footer-actions {display:flex;flex-direction:column;align-items:stretch;gap:.65rem;width:min(100%,13rem);margin-top:.55rem}
+  .footer-help .footer-actions .control {width:100%;margin:0;height:44px;padding-inline:1rem;font-size:.875rem;gap:.45rem}
+  .footer-actions .control svg {width:15px;height:15px}
+  .footer-actions .footer-social-mobile {display:flex;gap:.5rem;justify-content:space-between}
+  .footer-help .footer-social-mobile a {width:36px;min-height:36px;height:36px;padding:0;flex:none}
+  .footer-social-mobile svg {width:17px;height:17px}
   .footer-help {grid-row:auto;position:relative;padding-top:1rem}
   .footer-help::before {display:block;top:0}
   .footer-group h2 {margin-bottom:.5rem}
@@ -108,3 +116,5 @@
 
 .footer-legal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:32rem;align-items:center;text-align:center;color:var(--gold)}
 .footer-legal a{display:inline-flex;justify-content:center;align-items:center;min-height:32px}
+
+@media (max-width:365px){.footer-identity{grid-template-columns:60px minmax(0,1fr)}}

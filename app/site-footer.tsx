@@ -45,12 +45,15 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
             <a href={"mailto:" + contact.email}>
               <Mail size={17} aria-hidden="true" />{contact.email}
             </a>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+            <a className="footer-whatsapp-text" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={17} aria-hidden="true" />Chat on WhatsApp
             </a>
-            <a className="control gold" href="/book/">
-              Book a Free Trial <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            <div className="footer-actions">
+              <SocialLinks className="footer-social footer-social-mobile" social={contact} />
+              <a className="control gold" href="/book/">
+                Book a Free Trial <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
         <div className="footer-base" data-reveal="fade" data-delay="4">
