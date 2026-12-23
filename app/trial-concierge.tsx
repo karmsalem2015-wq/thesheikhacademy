@@ -496,7 +496,7 @@ export default function TrialConcierge({
   }
 
   return (
-    <div id="trial" ref={cardRef} className="concierge-card">
+    <div id="trial" ref={cardRef} className="concierge-card" data-reveal-self="right">
       <div className="concierge-head">
         <div>
           <h3>Book Your Free Trial</h3>

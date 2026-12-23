@@ -40,19 +40,19 @@ export default function PricingSection({
   const Heading = standalone ? "h1" : "h2";
 
   return (
-    <section id="pricing" className={standalone ? "pricing-band is-standalone" : "pricing-band"}>
+    <section id="pricing" className={standalone ? "pricing-band is-standalone" : "pricing-band"} data-stage="">
       <div className="shell pricing-inner">
         <div className="pricing-header">
-          <div className="label">Pricing plans</div>
-          <Heading>
+          <div className="label" data-reveal="up">Pricing plans</div>
+          <Heading data-reveal="heading" data-delay="1">
             Choose Your <em>Plan</em>
           </Heading>
-          <p className="pricing-sub">
+          <p className="pricing-sub" data-reveal="up" data-delay="2">
             Select the perfect plan based on class duration and weekly frequency. Start with 2 free
             trial lessons first.
           </p>
 
-          <div className="duration-bar" role="tablist" aria-label="Class duration">
+          <div className="duration-bar" role="tablist" aria-label="Class duration" data-reveal="up" data-delay="3">
             {durations.map((min) => {
               const active = duration === min;
               return (
@@ -84,6 +84,7 @@ export default function PricingSection({
                 key={plan.id}
                 className={plan.popular ? "plan-card is-popular" : "plan-card"}
                 data-tier={plan.id}
+                data-reveal-self="card"
               >
                 {plan.popular && (
                   <div className="plan-popular">

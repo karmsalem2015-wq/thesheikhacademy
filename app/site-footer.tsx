@@ -6,10 +6,10 @@ import "./site-footer.css";
 
 export default function SiteFooter({ contact, programs }: SiteSharedData) {
   return (
-    <footer id="footer" className="site-footer">
+    <footer id="footer" className="site-footer" data-stage="">
       <div className="shell">
         <div className="footer-grid">
-          <div className="footer-identity">
+          <div className="footer-identity" data-reveal="up">
             <a href="/#home" className="footer-logo">
               <img
                 src={mediaUrl(MEDIA.logo.file, 240)}
@@ -25,7 +25,7 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
             <p>One-to-one Quran, Arabic and Islamic studies lessons for children and adults worldwide.</p>
             <SocialLinks className="footer-social" social={contact} />
           </div>
-          <div className="footer-group" role="navigation" aria-label="Academy">
+          <div className="footer-group" role="navigation" aria-label="Academy" data-reveal="up" data-delay="1">
             <h2>Academy</h2>
             <a href="/about/">About us</a>
             <a href="/contact/">Contact us</a>
@@ -33,14 +33,14 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
             <a href="/pricing/">Pricing</a>
             <a href="/blogs/">Blog</a>
           </div>
-          <div className="footer-group" role="navigation" aria-label="Learning">
+          <div className="footer-group" role="navigation" aria-label="Learning" data-reveal="up" data-delay="2">
             <h2>Learn with us</h2>
             {programs.map(({ id, title }) => (
               <a key={id} href={`/courses/${id}/`}>{title}</a>
             ))}
             <a href="/#classes">Sample lessons</a>
           </div>
-          <div className="footer-group footer-help">
+          <div className="footer-group footer-help" data-reveal="up" data-delay="3">
             <h2>Get in touch</h2>
             <a href={"mailto:" + contact.email}>
               <Mail size={17} aria-hidden="true" />{contact.email}
@@ -53,7 +53,7 @@ export default function SiteFooter({ contact, programs }: SiteSharedData) {
             </a>
           </div>
         </div>
-        <div className="footer-base">
+        <div className="footer-base" data-reveal="fade" data-delay="4">
           <span>© {new Date().getFullYear()} The Sheikh Academy</span>
           <a href="/#faq">FAQs</a>
           <a className="footer-top" href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>

@@ -19,13 +19,13 @@ export default function CourseList({ category }: { category?: string }) {
   });
   return (
     <>
-      <div className="inner-banner">
+      <div className="inner-banner" data-stage="">
         <div className="shell browse-heading">
           <div>
-            <div className="eyebrow">{current ? "Our courses" : "One-to-one lessons"}</div>
-            <h1>{current ? current.title : <>Explore our <em>courses</em></>}</h1>
+            <div className="eyebrow" data-reveal="up">{current ? "Our courses" : "One-to-one lessons"}</div>
+            <h1 data-reveal="heading" data-delay="1">{current ? current.title : <>Explore our <em>courses</em></>}</h1>
           </div>
-          <label className="catalog-search">
+          <label className="catalog-search" data-reveal="right" data-delay="2">
             <Search size={20} />
             <input aria-label="Search courses" type="search" value={query} placeholder="Search courses or topics"
               onChange={e => setQuery(e.target.value)} />
@@ -33,7 +33,7 @@ export default function CourseList({ category }: { category?: string }) {
         </div>
       </div>
       <div className="shell inner-content">
-        <div className="browse-bar">
+        <div className="browse-bar" data-reveal-self="up">
           <div className="browse-links" role="group" aria-label="Course categories">
             <a aria-current={!current ? "page" : undefined} href="/courses/">All courses</a>
             {programs.map(p => <a key={p.id} aria-current={p === current ? "page" : undefined} href={`/courses/${p.id}/`}>{p.title}</a>)}
@@ -48,7 +48,7 @@ export default function CourseList({ category }: { category?: string }) {
         )}
         <div className="course-results">
           {results.map(({ course, program, detail }) => (
-            <article key={course.slug} id={course.slug} className="catalog-card">
+            <article key={course.slug} id={course.slug} className="catalog-card" data-reveal-self="card">
               <img {...cardImageProps(detail?.art ?? program.art)} loading="lazy" alt="" />
               <div>
                 <a className="eyebrow" href={`/courses/${program.id}/`}>{program.title}</a>

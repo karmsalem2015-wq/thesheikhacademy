@@ -45,9 +45,9 @@ export default function Benefits(){
     reduced.addEventListener("change",adjust);
     return ()=>{stopped=true;observer.disconnect();clean?.();reduced.removeEventListener("change",adjust)};
   },[]);
-  return <div ref={section} className="benefits">
+  return <div ref={section} className="benefits" data-stage="">
     <div className="shell grid grid-cols-2 lg:grid-cols-4">
-      {benefits.map(([Icon,title,sub])=><div className="benefit flex items-center gap-4" key={title}>
+      {benefits.map(([Icon,title,sub],i)=><div className="benefit flex items-center gap-4" key={title} data-reveal="item" data-delay={i > 0 ? String(i) : undefined}>
         <span className="medal" aria-hidden="true"><Icon strokeWidth={1.35} size={36}/><span className="drawing"/></span>
         <div><strong>{title}</strong><div>{sub}</div></div>
       </div>)}

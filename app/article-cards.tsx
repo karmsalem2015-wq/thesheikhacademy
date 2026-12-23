@@ -6,7 +6,7 @@ export default function ArticleCards({ articles }: { articles: readonly ArticleI
   return (
     <div className="home-stories">
       {articles.map(({ slug, art, category, title, excerpt }) => (
-        <a key={slug} href={`/${slug}/`} aria-label={`Read more about ${title}`}>
+        <a key={slug} href={`/${slug}/`} aria-label={`Read more about ${title}`} data-reveal-self="card">
           <div className="story-art">
             <img {...cardImageProps(art)} alt="" loading="lazy" decoding="async" />
             <span>{category}</span>

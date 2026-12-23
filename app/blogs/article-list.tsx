@@ -10,14 +10,14 @@ export default async function ArticleList({ topic }: { topic?: string }) {
   if (!selected.length) notFound();
   return (
     <InnerPage page="blogs">
-      <div className="inner-banner">
+      <div className="inner-banner" data-stage="">
         <div className="shell">
-          <div className="eyebrow">{topic ? "Academy Blog" : "Read and reflect"}</div>
-          <h1>{topic ? selected[0].category : <>Academy <em>Blog</em></>}</h1>
+          <div className="eyebrow" data-reveal="up">{topic ? "Academy Blog" : "Read and reflect"}</div>
+          <h1 data-reveal="heading" data-delay="1">{topic ? selected[0].category : <>Academy <em>Blog</em></>}</h1>
         </div>
       </div>
       <div className="shell inner-content">
-        <div className="browse-bar">
+        <div className="browse-bar" data-reveal-self="up">
           <div className="browse-links" role="group" aria-label="Blog categories">
             <a href="/blogs/" aria-current={!topic ? "page" : undefined}>All articles</a>
             {articleGroups(articles).map(g => (

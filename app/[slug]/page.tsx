@@ -57,13 +57,13 @@ export default async function ArticlePage({ params }: Props) {
       <Header page="blogs" />
       <main>
         <article className="reading">
-          <div className="reading-cover">
+          <div className="reading-cover" data-stage="">
             <div className="shell">
               <div>
-                <a href="/blogs/"><ArrowLeft size={17} /> Academy Blog</a>
-                <p className="eyebrow">{article.category}</p>
-                <h1>{article.title}</h1>
-                <p className="reading-date">Originally published <time dateTime={article.originalDate}>{date}</time></p>
+                <a href="/blogs/" data-reveal="up"><ArrowLeft size={17} /> Academy Blog</a>
+                <p className="eyebrow" data-reveal="up" data-delay="1">{article.category}</p>
+                <h1 data-reveal="heading" data-delay="2">{article.title}</h1>
+                <p className="reading-date" data-reveal="up" data-delay="3">Originally published <time dateTime={article.originalDate}>{date}</time></p>
               </div>
               <img
                 src={mediaUrl(article.art, 800)}
@@ -73,18 +73,20 @@ export default async function ArticlePage({ params }: Props) {
                 height={640}
                 alt=""
                 fetchPriority="high"
+                data-reveal="right"
+                data-delay="2"
               />
             </div>
           </div>
           <div className="reading-body">
-            <p>{article.intro}</p>
+            <p data-reveal-self="up">{article.intro}</p>
             {article.sections.map(({ heading, paragraphs }) => (
-              <section key={heading}>
+              <section key={heading} data-reveal-self="up">
                 <h2>{heading}</h2>
                 {paragraphs.map((text) => <p key={text}>{text}</p>)}
               </section>
             ))}
-            <a className="reading-next" href={`/${next.slug}/`}>
+            <a className="reading-next" href={`/${next.slug}/`} data-reveal-self="card">
               <span><small>Read next</small>{next.title}</span>
               <ArrowRight aria-hidden="true" />
             </a>

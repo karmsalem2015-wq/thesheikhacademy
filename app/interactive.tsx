@@ -144,7 +144,7 @@ export function TrialButton({ compact = false, course }: { compact?: boolean; co
 }
 
 export function Header({ course, page }: { course?: string; page?: "pricing" | "blogs" | "about" | "contact" | "courses" }) {
-  const { programs } = useContext(SiteContext);
+  const { openTrial, programs } = useContext(SiteContext);
   const [menu, setMenu] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [solid, setSolid] = useState(!!page);
@@ -170,6 +170,27 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
     setMenu(false);
     setPanel(null);
   }
+
+  useEffect(() => {
+    if (!menu) return;
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const lock = () => {
+      document.body.style.overflow = mq.matches ? "hidden" : "";
+    };
+    const onResize = () => {
+      if (!mq.matches) {
+        setMenu(false);
+        setPanel(null);
+      }
+      lock();
+    };
+    lock();
+    mq.addEventListener("change", onResize);
+    return () => {
+      document.body.style.overflow = "";
+      mq.removeEventListener("change", onResize);
+    };
+  }, [menu]);
 
   useEffect(() => {
     if (!menu && !panel) return;
@@ -200,8 +221,9 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
     <header
       ref={header}
       data-solid={solid || !!panel || menu}
+      data-menu-open={menu || undefined}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) reset();
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) reset();
       }}
     >
       <svg width="0" height="0" aria-hidden="true" className="absolute">
@@ -209,7 +231,7 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
           <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 2 0 -0.68" />
         </filter>
       </svg>
-      <div className="shell flex items-center justify-between gap-3">
+      <div className="shell header-bar flex items-center justify-between gap-3">
         <a className="brand" href="/" onClick={reset}>
           <img
             src={mediaUrl(MEDIA.logo.file, 240)}
@@ -223,37 +245,55 @@ export function Header({ course, page }: { course?: string; page?: "pricing" | "
             decoding="async"
           />
         </a>
+        <a className="mobile-brand-name" href="/" onClick={reset}>
+          The Sheikh <span>Academy</span>
+        </a>
         <nav aria-label="Main" id="menu" className={menu ? "expanded" : ""}>
-          <a onClick={reset} aria-current={active === "home" ? "page" : undefined} href="/">
-            <House />
-            Home
-          </a>
-          <MegaLinks kind="courses" groups={courseGroups(programs)} active={active === "courses"}
-            expanded={panel === "courses"} toggle={open => toggle("courses", open)} close={reset} />
-          <a onClick={reset} aria-current={active === "about" ? "page" : undefined} href="/about/">
-            <Users />
-            About
-          </a>
-          <a onClick={reset} aria-current={active === "pricing" ? "page" : undefined} href="/pricing/">
-            <Tags />
-            Pricing
-          </a>
-          <MegaLinks kind="blogs" active={active === "blogs"}
-            expanded={panel === "blogs"} toggle={open => toggle("blogs", open)} close={reset} />
-          <a onClick={reset} aria-current={active === "contact" ? "page" : undefined} href="/contact/">
-            <Mail />
-            Contact Us
-          </a>
+          <div className="nav-links">
+            <a onClick={reset} aria-current={active === "home" ? "page" : undefined} href="/">
+              <House />
+              Home
+            </a>
+            <MegaLinks kind="courses" groups={courseGroups(programs)} active={active === "courses"}
+              expanded={panel === "courses"} toggle={open => toggle("courses", open)} close={reset} />
+            <a onClick={reset} aria-current={active === "about" ? "page" : undefined} href="/about/">
+              <Users />
+              About
+            </a>
+            <a onClick={reset} aria-current={active === "pricing" ? "page" : undefined} href="/pricing/">
+              <Tags />
+              Pricing
+            </a>
+            <MegaLinks kind="blogs" active={active === "blogs"}
+              expanded={panel === "blogs"} toggle={open => toggle("blogs", open)} close={reset} />
+            <a onClick={reset} aria-current={active === "contact" ? "page" : undefined} href="/contact/">
+              <Mail />
+              Contact Us
+            </a>
+          </div>
+          <div className="mobile-menu-foot">
+            <button
+              type="button"
+              className="control pf-control gold mobile-menu-cta"
+              onClick={() => {
+                reset();
+                openTrial(course);
+              }}
+            >
+              Book a Free Trial <ArrowRight size={19} aria-hidden="true" />
+            </button>
+            <span className="mobile-menu-note">2 free 30-min classes &bull; No card required</span>
+          </div>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="header-actions flex items-center gap-2">
           <TrialButton compact course={course} />
           <button
             ref={mobileToggle}
             className="mobile-toggle"
-            aria-label="Toggle navigation"
+            aria-label={menu ? "Close navigation" : "Open navigation"}
             aria-expanded={menu}
             aria-controls="menu"
-            onClick={() => {setPanel(null); setMenu(!menu);}}
+            onClick={() => { setPanel(null); setMenu(!menu); }}
           >
             {menu ? <X /> : <Menu />}
           </button>
@@ -277,7 +317,7 @@ export function Programs() {
         const img = cardImageProps(p.art);
         const Icon = PROGRAM_ICONS[p.art];
         return (
-          <article key={p.id} id={p.id} className="program-card">
+          <article key={p.id} id={p.id} className="program-card" data-reveal-self="card">
             <div className="program-media">
               <img
                 src={img.src}
@@ -328,8 +368,49 @@ export function Programs() {
 
 export function Whatsapp() {
   const { contact } = useContext(SiteContext);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const el = linkRef.current;
+    if (!el) return;
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+    const remote = document.querySelector<HTMLElement>("#home .remote");
+
+    const syncDesktopHeight = () => {
+      const target = document.querySelector<HTMLElement>("#home .remote");
+      if (!desktopMq.matches || !target) {
+        el.style.removeProperty("--wa-desktop-bottom");
+        return;
+      }
+      const r = target.getBoundingClientRect();
+      const remoteCenterDocY = r.top + window.scrollY + r.height / 2;
+      const waH = el.offsetHeight || 56;
+      const rawBottom = Math.round(window.innerHeight - remoteCenterDocY - waH / 2);
+      const clamped = Math.max(40, Math.min(rawBottom, Math.round(window.innerHeight * 0.42)));
+      el.style.setProperty("--wa-desktop-bottom", `${clamped}px`);
+    };
+
+    syncDesktopHeight();
+    const raf = window.requestAnimationFrame(syncDesktopHeight);
+    document.fonts?.ready.then(syncDesktopHeight);
+    const ro = remote ? new ResizeObserver(syncDesktopHeight) : null;
+    if (remote && ro) ro.observe(remote);
+    const hero = document.getElementById("home");
+    if (hero && ro) ro.observe(hero);
+    window.addEventListener("resize", syncDesktopHeight, { passive: true });
+    desktopMq.addEventListener("change", syncDesktopHeight);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener("resize", syncDesktopHeight);
+      desktopMq.removeEventListener("change", syncDesktopHeight);
+    };
+  }, []);
+
   return (
     <a
+      ref={linkRef}
       className="whatsapp"
       href={contact.whatsapp}
       target="_blank"

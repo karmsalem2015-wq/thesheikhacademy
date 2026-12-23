@@ -86,17 +86,17 @@ export default async function Home() {
           <Ornament />
         </Showcase>
         <Benefits />
-        <section className="courses-band" id="courses">
+        <section className="courses-band" id="courses" data-stage="">
           <div className="shell courses-inner">
-            <div className="label">Our courses</div>
-            <h2>What would you like to learn?</h2>
+            <div className="label" data-reveal="up">Our courses</div>
+            <h2 data-reveal="heading" data-delay="1">What would you like to learn?</h2>
             <Programs />
           </div>
         </section>
-        <section className="founder" id="about">
+        <section className="founder" id="about" data-stage="">
           <div className="shell founder-inner">
             <div className="founder-grid">
-              <div className="portrait">
+              <div className="portrait" data-reveal="left">
                 <div className="portrait-frame">
                   <img
                     src={mediaUrl(MEDIA.founder.file, 600)}
@@ -126,20 +126,20 @@ export default async function Home() {
                   </div>
                 </div>
               </div>
-              <div className="founder-panel">
+              <div className="founder-panel" data-reveal="right" data-delay="1">
                 <div>
-                  <div className="label">About the founder</div>
-                  <h2>
+                  <div className="label" data-reveal="up" data-delay="1">About the founder</div>
+                  <h2 data-reveal="heading" data-delay="2">
                     Sheikh Muhammad <em>Othman Al-Tawil</em>
                   </h2>
-                  <p className="founder-intro">
+                  <p className="founder-intro" data-reveal="up" data-delay="2">
                     Visionary founder of The Sheikh Academy, dedicated to helping non-Arabic
                     speakers worldwide connect deeply with the Quran, Arabic language, and Islamic
                     teachings through clear, approachable lessons.
                   </p>
                 </div>
                 <div className="founder-cards">
-                  <div className="founder-card">
+                  <div className="founder-card" data-reveal="card" data-delay="3">
                     <div className="founder-card-head">
                       <span className="pillar-icon" aria-hidden="true">
                         <GraduationCap size={18} strokeWidth={1.75} />
@@ -152,7 +152,7 @@ export default async function Home() {
                       teaching.
                     </p>
                   </div>
-                  <div className="founder-card">
+                  <div className="founder-card" data-reveal="card" data-delay="4">
                     <div className="founder-card-head">
                       <span className="pillar-icon" aria-hidden="true">
                         <BookOpenText size={18} strokeWidth={1.75} />
@@ -166,7 +166,7 @@ export default async function Home() {
                     </p>
                   </div>
                 </div>
-                <div className="pf-actions founder-actions flex flex-wrap items-center gap-4">
+                <div className="pf-actions founder-actions flex flex-wrap items-center gap-4" data-reveal="up" data-delay="5">
                   <TrialButton />
                   <a className="founder-link" href="#how">
                     How our classes work <ArrowRight size={18} />
@@ -174,7 +174,7 @@ export default async function Home() {
                 </div>
               </div>
             </div>
-            <div className="founder-social-bar" role="group" aria-label="Follow The Sheikh Academy">
+            <div className="founder-social-bar" role="group" aria-label="Follow The Sheikh Academy" data-reveal-self="up">
               <a
                 href={contact.facebook}
                 target="_blank"
@@ -222,16 +222,16 @@ export default async function Home() {
             </div>
           </div>
         </section>
-        <section id="how" className="how-band">
+        <section id="how" className="how-band" data-stage="">
           <div className="shell how-inner">
             <div className="how-grid">
               <div className="how-story">
                 <div>
-                  <div className="label">How it works</div>
-                  <h2>
+                  <div className="label" data-reveal="up">How it works</div>
+                  <h2 data-reveal="heading" data-delay="1">
                     How The Sheikh <em>Academy Works</em>
                   </h2>
-                  <p className="how-lead">
+                  <p className="how-lead" data-reveal="up" data-delay="2">
                     Start with two complimentary 30-minute classes—personally matched to your
                     course, schedule, and preferred teacher.
                   </p>
@@ -241,7 +241,7 @@ export default async function Home() {
                     const StepIcons = [ClipboardList, CalendarClock, Video, Gift];
                     const StepIcon = StepIcons[i] ?? Gift;
                     return (
-                      <li key={title} className="journey-step">
+                      <li key={title} className="journey-step" data-reveal-self="item">
                         <div className="journey-num" aria-hidden="true">
                           <span>0{i + 1}</span>
                         </div>
@@ -256,7 +256,7 @@ export default async function Home() {
                     );
                   })}
                 </ol>
-                <div className="how-trust">
+                <div className="how-trust" data-reveal-self="up">
                   <span>
                     <ShieldCheck size={16} aria-hidden="true" />2 Free 30-Min Classes
                   </span>
@@ -270,19 +270,19 @@ export default async function Home() {
         </section>
         <PricingSection durations={pricingDurations} plans={pricingPlans} />
         <ClassSessions sessions={classSessions} />
-        <section id="faq" className="faq" aria-labelledby="faq-title">
+        <section id="faq" className="faq" aria-labelledby="faq-title" data-stage="">
           <div className="shell faq-inner">
             <div className="faq-intro">
-              <div className="label">FAQs</div>
-              <h2 id="faq-title">Before your <em>first lesson</em></h2>
-              <p>Have another question? Talk to our team about your goals or your child’s needs.</p>
-              <a className="text-link" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+              <div className="label" data-reveal="up">FAQs</div>
+              <h2 id="faq-title" data-reveal="heading" data-delay="1">Before your <em>first lesson</em></h2>
+              <p data-reveal="up" data-delay="2">Have another question? Talk to our team about your goals or your child’s needs.</p>
+              <a className="text-link" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" data-reveal="up" data-delay="3">
                 <MessageCircle size={18} aria-hidden="true" /> Ask us on WhatsApp
               </a>
             </div>
             <div className="faq-list">
               {faqs.map(([question, answer], index) => (
-                <details key={question} name="questions" open={index === 0}>
+                <details key={question} name="questions" open={index === 0} data-reveal-self="item">
                   <summary>
                     {question}
                     <span className="faq-toggle" aria-hidden="true" />
@@ -294,20 +294,20 @@ export default async function Home() {
           </div>
         </section>
         {articles.length > 0 && (
-          <section id="articles" className="home-blog shell" aria-labelledby="home-blog-title">
+          <section id="articles" className="home-blog shell" aria-labelledby="home-blog-title" data-stage="">
             <div>
-              <div className="label">Academy Blog</div>
-              <h2 id="home-blog-title">Read and <em>reflect</em></h2>
+              <div className="label" data-reveal="up">Academy Blog</div>
+              <h2 id="home-blog-title" data-reveal="heading" data-delay="1">Read and <em>reflect</em></h2>
             </div>
             <ArticleCards articles={articles.slice(0, 6)} />
-            <a className="text-link" href="/blogs/">
+            <a className="text-link" href="/blogs/" data-reveal-self="up">
               View All Articles <ArrowRight size={18} aria-hidden="true" />
             </a>
           </section>
         )}
-        <section id="contact" className="contact-band" aria-labelledby="contact-title">
+        <section id="contact" className="contact-band" aria-labelledby="contact-title" data-stage="">
           <div className="shell contact-inner">
-            <div className="contact-arch" aria-hidden="true">
+            <div className="contact-arch" aria-hidden="true" data-reveal="left">
               <img
                 src={mediaUrl("meaning", 640)}
                 srcSet={mediaSrcSet("meaning", [400, 640, 800, 960])}
@@ -321,13 +321,13 @@ export default async function Home() {
               <span><Ornament /></span>
             </div>
             <div className="contact-copy">
-              <div className="label">Contact us</div>
-              <h2 id="contact-title">Ready to <em>start learning?</em></h2>
-              <p>Choose a course and tell us when you’re free. We’ll arrange two free 30-minute lessons with a teacher who speaks English.</p>
-              <a href="#trial" className="control gold">
+              <div className="label" data-reveal="up">Contact us</div>
+              <h2 id="contact-title" data-reveal="heading" data-delay="1">Ready to <em>start learning?</em></h2>
+              <p data-reveal="up" data-delay="2">Choose a course and tell us when you’re free. We’ll arrange two free 30-minute lessons with a teacher who speaks English.</p>
+              <a href="#trial" className="control gold" data-reveal="up" data-delay="3">
                 Book a Free Trial <ArrowRight size={19} aria-hidden="true" />
               </a>
-              <a className="text-link" href={"mailto:" + contact.email}>
+              <a className="text-link" href={"mailto:" + contact.email} data-reveal="up" data-delay="4">
                 <Mail size={18} aria-hidden="true" />
                 {contact.email}
               </a>

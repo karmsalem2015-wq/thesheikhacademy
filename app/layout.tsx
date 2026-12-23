@@ -4,6 +4,7 @@ import "./globals.css";
 import { BlogMenuProvider } from "./mega-links";
 import { articleGroups } from "./catalog";
 import { articles } from "./articles";
+import ScrollMotion from "./scroll-motion";
 
 const body = localFont({
   src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><BlogMenuProvider value={articleGroups(articles)}>{children}</BlogMenuProvider></body></html>;
+  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><ScrollMotion /><BlogMenuProvider value={articleGroups(articles)}>{children}</BlogMenuProvider></body></html>;
 }

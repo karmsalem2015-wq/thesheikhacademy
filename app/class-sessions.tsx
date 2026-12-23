@@ -68,15 +68,15 @@ export default function ClassSessions({
   }
 
   return (
-    <section id="classes" className="sessions-band">
+    <section id="classes" className="sessions-band" data-stage="">
       <div className="shell sessions-inner">
         <div className="sessions-head">
-          <div className="label">Inside our live classroom</div>
-          <h2>Watch Our Teachers <em>in Action</em></h2>
+          <div className="label" data-reveal="up">Inside our live classroom</div>
+          <h2 data-reveal="heading" data-delay="1">Watch Our Teachers <em>in Action</em></h2>
         </div>
 
         <div className="theater-layout">
-          <div className="theater-stage" ref={stage} id="lesson-preview">
+          <div className="theater-stage" ref={stage} id="lesson-preview" data-reveal-self="left">
             <div className="theater-screen">
               {playing && clip ? (
                 <video
@@ -176,7 +176,7 @@ export default function ClassSessions({
             </div>
           </div>
 
-          <aside className="theater-playlist" aria-label="Lesson previews">
+          <aside className="theater-playlist" aria-label="Lesson previews" data-reveal-self="right">
             <div className="playlist-head">
               <div className="playlist-head-title">
                 <Video size={17} aria-hidden="true" />
