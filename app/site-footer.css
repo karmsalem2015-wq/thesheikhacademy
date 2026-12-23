@@ -85,7 +85,7 @@
 @media (max-width:639px) {
   .site-footer::before {
     background:linear-gradient(#080a0a38,#080a0a38),var(--pattern-bg) center/cover no-repeat;
-    opacity:.13;
+    opacity:.18;
     mask-image:none;
   }
   .footer-grid {gap:1.25rem .875rem;padding-block:2rem 1.5rem;font-size:.875rem}

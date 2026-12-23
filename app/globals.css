@@ -835,3 +835,12 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
   .hero::after {background-size:cover}
   .benefits {background-size:auto,auto,cover;background-repeat:no-repeat}
 }
+
+@media(max-width:767px){
+  .hero::after{opacity:.22}
+  .founder::before{opacity:.15}
+  .pricing-band::before{opacity:.13}
+  .faq::before{opacity:.21}
+  .benefits{background-image:linear-gradient(#080a0a1a,#080a0a1a),linear-gradient(105deg,#062d20df,#0c452fce,#062d20df),var(--pattern-bg)}
+  .closing{background-image:linear-gradient(#080a0a26,#080a0a26),linear-gradient(90deg,#00281b80,#002519df 50%,#00281b80),var(--pattern-bg)}
+}
