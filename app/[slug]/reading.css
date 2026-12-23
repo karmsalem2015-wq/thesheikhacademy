@@ -1,5 +1,5 @@
 article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:none}
-.reading-cover {padding:calc(var(--bar) + clamp(2rem,4vw,4rem)) 0 clamp(2rem,4vw,4rem);background:linear-gradient(110deg,#03281ea6,#093e3099),var(--pattern-bg) center/cover;color:white;border-bottom:2px solid #d5b065}
+.reading-cover {padding:calc(var(--bar) + clamp(2rem,4vw,4rem)) 0 clamp(2rem,4vw,4rem);background:linear-gradient(110deg,#03281ee8,#093e30bd),var(--pattern-bg) center/cover;color:white;border-bottom:2px solid #d5b065}
 .reading-cover .shell {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:5%;row-gap:0;align-items:center;grid-template-areas:"tools tools" "intro art" "byline art"}
 .reading-intro{grid-area:intro;align-self:end;min-width:0}
 .reading-byline{grid-area:byline;align-self:start;min-width:0}
@@ -53,7 +53,7 @@ article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:non
 .reading-related li a {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;color:var(--green);font-weight:700;border-bottom:1px solid #ded7c0;line-height:1.45}
 .reading-related li a:hover {color:#8c611a}
 .reading-related li svg {flex-shrink:0;color:#9a691b}
-.reading-course {margin-top:2.75rem;padding:clamp(1.25rem,3vw,2rem);color:white;background:linear-gradient(110deg,#03281ea6,#093e3099),var(--pattern-bg) center/cover;border:1px solid #d5b065;border-radius:1.25rem}
+.reading-course {margin-top:2.75rem;padding:clamp(1.25rem,3vw,2rem);color:white;background:linear-gradient(110deg,#03281ee8,#093e30bd),var(--pattern-bg) center/cover;border:1px solid #d5b065;border-radius:1.25rem}
 .reading-course h2 {color:#fffcf3;margin-top:.6rem}
 .reading-course p {margin-top:.5rem}
 .reading-course-actions {display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.25rem}

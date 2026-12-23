@@ -14,7 +14,7 @@
   background:var(--pattern-bg) center/cover no-repeat;
   mask-image:linear-gradient(90deg,black,rgba(0,0,0,.55) 45%,rgba(0,0,0,.55) 55%,black);
   mix-blend-mode:screen;
-  opacity:.48;
+  opacity:.18;
 }
 .footer-grid {
   display:grid;
@@ -83,7 +83,7 @@
 @media (max-width:639px) {
   .site-footer::before {
     background:var(--pattern-bg) center/cover no-repeat;
-    opacity:.55;
+    opacity:.18;
     mask-image:none;
   }
   .footer-grid {gap:1.25rem .875rem;padding-block:2rem 1.5rem;font-size:.875rem}
