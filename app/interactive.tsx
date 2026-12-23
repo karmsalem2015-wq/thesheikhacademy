@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X, House, BookOpenText, Feather, MoonStar, Users, Mail, Tags } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X, House, BookOpenText, Feather, MoonStar, Users, Mail, Tags, CalendarCheck } from "lucide-react";
 import {
   contact as defaultContact,
   programs as defaultPrograms,
@@ -131,14 +131,16 @@ export function TrialProvider({
   );
 }
 
-export function TrialButton({ compact = false, course }: { compact?: boolean; course?: string }) {
+export function TrialButton({ compact = false, course, icon = "arrow" }: { compact?: boolean; course?: string; icon?: "arrow" | "calendar" }) {
   const { openTrial } = useContext(SiteContext);
   return (
     <button
       className={"control pf-control gold" + (compact ? " header-cta" : "")}
       onClick={() => openTrial(course)}
     >
-      Book a Free Trial {compact ? <ArrowUpRight size={18} /> : <ArrowRight size={19} />}
+      {icon === "calendar" ? <CalendarCheck size={18} aria-hidden="true" /> : null}
+      Book a Free Trial
+      {icon === "arrow" && (compact ? <ArrowUpRight size={18} aria-hidden="true" /> : <ArrowRight size={19} aria-hidden="true" />)}
     </button>
   );
 }
