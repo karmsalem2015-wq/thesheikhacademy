@@ -82,8 +82,8 @@
 }
 @media (max-width:639px) {
   .site-footer::before {
-    background:url('/media/footer-pattern.svg') center/100% 100% no-repeat;
-    opacity:.28;
+    background:var(--pattern-bg) center/cover no-repeat;
+    opacity:.55;
     mask-image:none;
   }
   .footer-grid {gap:1.25rem .875rem;padding-block:2rem 1.5rem;font-size:.875rem}

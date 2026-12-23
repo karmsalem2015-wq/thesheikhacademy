@@ -823,3 +823,15 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
   .founder-card .pillar-icon{width:30px;height:30px}
   .faq summary{font-size:1rem;gap:.65rem}
 }
+
+/* One portrait ornament for long mobile sections; landscape assets stay unchanged on desktop. */
+@media (max-width:767px) {
+  :is(.hero,.benefits,.courses-band,.founder,.faq,.closing,.how-band,.pricing-band,.sessions-band,.academy-banner,.course-single-banner,.reading-cover,.reading-course,.academy-cta,.site-footer) {
+    --pattern-bg:url('/media/pattern-portrait.webp');
+  }
+  :is(.courses-band,.founder,.faq,.how-band,.pricing-band,.sessions-band)::before,
+  .hero::after {background-repeat:no-repeat}
+  :is(.courses-band,.founder,.faq,.how-band,.pricing-band,.sessions-band)::before {background-size:cover;background-position:center}
+  .hero::after {background-size:cover}
+  .benefits {background-size:auto,cover;background-repeat:no-repeat}
+}
