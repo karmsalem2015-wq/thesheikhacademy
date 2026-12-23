@@ -107,7 +107,7 @@ article:hover img {transform:scale(1.045)}
   radial-gradient(ellipse 46% 62% at 20% 46%,rgba(247,205,115,.15),transparent 68%),
   radial-gradient(ellipse 48% 58% at 86% 24%,rgba(16,118,84,.24),transparent 70%),
   linear-gradient(155deg,#022018 0%,#053426 48%,#021c15 100%)}
-.founder:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pattern-bg) center/780px auto;mix-blend-mode:screen;opacity:.12;mask-image:radial-gradient(ellipse 92% 86% at 50% 45%,black 24%,transparent 92%)}
+.founder:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pattern-bg) center/780px auto;mix-blend-mode:screen;opacity:.16;mask-image:radial-gradient(ellipse 92% 86% at 50% 45%,black 24%,transparent 92%)}
 .founder-inner{padding-block:3rem}
 .founder-grid{display:grid;align-items:stretch;gap:2rem;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr)}
 .portrait{display:flex;width:100%;padding:.5rem;border-radius:1.75rem;position:relative;background:linear-gradient(150deg,rgba(255,255,255,.11) 0%,rgba(4,36,27,.45) 100%);backdrop-filter:blur(16px) saturate(145%);border:1px solid rgba(247,205,115,.30);box-shadow:0 24px 52px -18px rgba(0,12,8,.72),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -395,7 +395,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   radial-gradient(ellipse 52% 48% at 50% 94%,rgba(12,96,68,.18),transparent 70%),
   linear-gradient(160deg,#021d16 0%,#052f23 48%,#021a13 100%)}
 .pricing-band.is-standalone{padding-top:var(--bar);min-height:100svh;display:flex;align-items:center}
-.pricing-band:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pattern-bg) center/780px auto;mix-blend-mode:screen;opacity:.10;mask-image:radial-gradient(ellipse 92% 86% at 50% 45%,black 24%,transparent 92%)}
+.pricing-band:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pattern-bg) center/780px auto;mix-blend-mode:screen;opacity:.14;mask-image:radial-gradient(ellipse 92% 86% at 50% 45%,black 24%,transparent 92%)}
 .pricing-inner{padding-block:3rem}
 .pricing-header{text-align:center;display:flex;flex-direction:column;align-items:center}
 .pricing-header .label{color:var(--gold)}

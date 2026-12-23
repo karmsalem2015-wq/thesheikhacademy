@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, PenLine, CalendarDays, RefreshCw, Clock } from "lucide-react";
 import { articleImageAlt, siteOrigin } from "../articles";
 import { topicSlug } from "../catalog";
 import { Header, TrialProvider, Whatsapp } from "../interactive";
@@ -271,7 +271,7 @@ export default async function ArticlePage({ params }: Props) {
         <article className="reading">
           <div className="reading-cover" data-stage="">
             <div className="shell">
-              <PageShareActions listHref="/blogs/" listLabel="All articles" title={article.title} url={url} />
+              <PageShareActions listHref="/blogs/" listLabel="All articles" title={article.title} url={url} category={article.category} />
               <div className="reading-intro">
                 <nav className="reading-breadcrumb" aria-label="Breadcrumb">
                   <ol>
@@ -281,7 +281,6 @@ export default async function ArticlePage({ params }: Props) {
                     <li aria-current="page">{article.title}</li>
                   </ol>
                 </nav>
-                <p className="eyebrow" data-reveal="up" data-delay="1">{article.category}</p>
                 <h1 data-reveal="heading" data-delay="2">{article.title}</h1>
                 <p className="reading-standfirst">{inline(article.standfirst)}</p>
               </div>
@@ -296,14 +295,12 @@ export default async function ArticlePage({ params }: Props) {
                 data-reveal="right"
                 data-delay="2"
               />
-              <div className="reading-byline">
-                  <p>Written by <a href="/about/">The Sheikh Academy editorial team</a></p>
-                  <p className="reading-date">
-                    {article.originalDate && <>Published <time dateTime={article.originalDate}>{dateLabel(article.originalDate)}</time><span aria-hidden="true"> · </span></>}
-                    {article.modifiedDate !== article.originalDate && <>Updated <time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time><span aria-hidden="true"> · </span></>}
-                    <span>{readingTime} min read</span>
-                  </p>
-              </div>
+              <dl className="reading-byline reading-meta" aria-label="Article information">
+                <div className="reading-meta-card"><dt><PenLine size={16} aria-hidden="true"/>Written by</dt><dd><a href="/about/">The Sheikh Academy editorial team</a></dd></div>
+                {article.originalDate && <div className="reading-meta-card"><dt><CalendarDays size={16} aria-hidden="true"/>Published</dt><dd><time dateTime={article.originalDate}>{dateLabel(article.originalDate)}</time></dd></div>}
+                {article.modifiedDate !== article.originalDate && <div className="reading-meta-card"><dt><RefreshCw size={16} aria-hidden="true"/>Updated</dt><dd><time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time></dd></div>}
+                <div className="reading-meta-card"><dt><Clock size={16} aria-hidden="true"/>Reading time</dt><dd>{readingTime} min read</dd></div>
+              </dl>
             </div>
           </div>
           <div className="reading-body">
@@ -328,8 +325,8 @@ export default async function ArticlePage({ params }: Props) {
             <section className="reading-related">
               <h2>Related reading</h2>
               <ul>
-                {related.map(({ slug, title }) => (
-                  <li key={slug}><a href={`/${slug}/`}>{title}<ArrowRight size={18} aria-hidden="true" /></a></li>
+                {related.map(({ slug, title, art }) => (
+                  <li key={slug}><a href={`/${slug}/`}><img src={mediaUrl(art, 400)} alt="" width={400} height={220} loading="lazy" decoding="async"/><span>{title}</span><ArrowRight size={18} aria-hidden="true" /></a></li>
                 ))}
               </ul>
               <a href={`/courses/${article.trackSlug}/`}>Explore more courses in {article.trackSlug === "quran" ? "Quran Studies" : article.category}</a>

@@ -5,3 +5,9 @@
 .page-share [role=status]{display:block;font-size:.875rem;color:#f7cd73;text-align:right}
 .page-share [role=status]:empty{display:none}
 .page-share input{margin-top:.35rem;width:100%;color:#083a2c;background:white;border-radius:.5rem;padding:.5rem;font-size:16px}
+
+.page-share-buttons.has-back{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.page-share-category{font-size:.75rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#f7cd73;line-height:1.3}
+.has-back .page-share-category{text-align:center}
+.no-back .page-share-category{text-align:left}
+.no-back{justify-content:space-between}

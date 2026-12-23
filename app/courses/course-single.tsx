@@ -85,14 +85,13 @@ export default async function CourseSingle({ course, details }: { course: Course
       <JsonLd data={breadcrumbs} />
       <div className="inner-banner course-single-banner">
         <div className="shell course-hero-grid" data-stage="">
-          <PageShareActions listHref="/courses/" listLabel="All courses" title={course.title} url={courseUrl} />
           <div className="course-hero-copy">
             <nav className="course-breadcrumb" aria-label="Breadcrumb">
               <a href="/courses/">Courses</a><span aria-hidden="true">/</span>
               <a href={trackHref}>{course.track}</a><span aria-hidden="true">/</span>
               <span aria-current="page">{course.title}</span>
             </nav>
-            <span className="eyebrow">{course.track}</span>
+            <PageShareActions title={course.title} url={courseUrl} category={course.track} />
             <h1>{course.title}</h1>
             <p className="course-hero-promise">{details.promise}</p>
           </div>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowLeft, Share2 } from "lucide-react";
 import "./page-share-actions.css";
 
-export default function PageShareActions({listHref,listLabel,title,url}: {listHref:string;listLabel:string;title:string;url:string}) {
+export default function PageShareActions({listHref,listLabel,title,url,category}: {listHref?:string;listLabel?:string;title:string;url:string;category:string}) {
   const [message,setMessage] = useState("");
   const [manual,setManual] = useState(false);
   async function share() {
@@ -18,8 +18,9 @@ export default function PageShareActions({listHref,listLabel,title,url}: {listHr
     catch { setManual(true); setMessage("Copy the link below"); }
   }
   return <div className="page-share">
-    <div className="page-share-buttons">
-      <a href={listHref} aria-label={listLabel} title={listLabel}><ArrowLeft size={22} aria-hidden="true"/></a>
+    <div className={"page-share-buttons" + (listHref ? " has-back" : " no-back")}>
+      {listHref && <a href={listHref} aria-label={listLabel} title={listLabel}><ArrowLeft size={22} aria-hidden="true"/></a>}
+      <span className="page-share-category">{category}</span>
       <button type="button" aria-label="Share" title="Share" onClick={share}><Share2 size={22} aria-hidden="true"/></button>
     </div>
     <span role="status" aria-live="polite">{message}</span>
