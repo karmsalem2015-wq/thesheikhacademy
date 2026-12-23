@@ -127,3 +127,14 @@
 .course-hero-copy .course-breadcrumb{margin-bottom:.4rem}
 .course-single-banner h1{margin-top:.35rem}
 @media(max-width:767px){.course-single-banner{padding-top:calc(var(--bar) + 1.15rem)}}
+
+/* Bring the primary action into view without hiding or shrinking content. */
+@media(max-width:767px){
+ .course-single-banner{padding-top:calc(var(--bar) + .75rem)}
+ .course-hero-grid{gap:.875rem}
+ .course-hero-copy .course-breadcrumb{margin-bottom:.15rem}
+ .course-hero-copy .course-breadcrumb a{min-height:34px}
+ .course-hero-promise{margin-top:.65rem}
+ .course-meta-strip{margin-block:.5rem .75rem;padding-block:.4rem}
+ .course-meta-strip div{padding-block:.3rem}
+}

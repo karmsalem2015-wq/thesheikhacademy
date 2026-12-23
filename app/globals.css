@@ -827,7 +827,7 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
 /* One portrait ornament for long mobile sections; landscape assets stay unchanged on desktop. */
 @media (max-width:767px) {
   :is(.hero,.benefits,.courses-band,.founder,.faq,.closing,.how-band,.pricing-band,.sessions-band,.academy-banner,.course-single-banner,.reading-cover,.reading-course,.academy-cta,.site-footer) {
-    --pattern-bg:url('/media/pattern-portrait.webp');
+    --pattern-bg:url('/media/pattern-portrait-v2.webp');
   }
   :is(.courses-band,.founder,.faq,.how-band,.pricing-band,.sessions-band)::before,
   .hero::after {background-repeat:no-repeat}
