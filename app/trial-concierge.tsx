@@ -47,24 +47,8 @@ function searchKey(value: string) {
     .replace(/[.\s'’‑-]/g, "");
 }
 
-const POPULAR_TIMEZONES: readonly { id: string; label: string }[] = [
-  { id: "America/New_York", label: "New York (Eastern)" },
-  { id: "America/Chicago", label: "Chicago (Central)" },
-  { id: "America/Los_Angeles", label: "Los Angeles (Pacific)" },
-  { id: "America/Toronto", label: "Toronto" },
-  { id: "Europe/London", label: "London (UK)" },
-  { id: "Europe/Paris", label: "Paris / Berlin (CET)" },
-  { id: "Africa/Cairo", label: "Cairo" },
-  { id: "Asia/Riyadh", label: "Riyadh / Makkah" },
-  { id: "Asia/Dubai", label: "Dubai / Abu Dhabi" },
-  { id: "Asia/Karachi", label: "Karachi" },
-  { id: "Asia/Kuala_Lumpur", label: "Kuala Lumpur" },
-  { id: "Australia/Sydney", label: "Sydney" },
-  { id: "Pacific/Auckland", label: "Auckland" },
-];
-
 type Gender = "Male" | "Female";
-type OpenMenu = null | "country" | "timezone";
+type OpenMenu = null | "country" | "course";
 
 interface SubmissionSuccess {
   reference: string;
@@ -97,44 +81,6 @@ function AcademyStarSvg() {
   );
 }
 
-/** Custom meridian-clock SVG for the detected / selectable time zone badge */
-function TimeZoneSvg() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9.25" />
-      <path d="M12 2.75c2.6 2.5 3.9 5.6 3.9 9.25s-1.3 6.75-3.9 9.25" opacity=".48" />
-      <path d="M3.4 9.5h17.2" opacity=".42" />
-      <path d="M12 7.25V12l3 1.85" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function formatTimeZoneShort(tz: string): string {
-  if (!tz) return "Select time zone";
-  const city = tz.split("/").pop()?.replaceAll("_", " ") || tz;
-  try {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: tz,
-      timeZoneName: "shortOffset",
-    }).formatToParts(new Date());
-    const offset = parts.find((p) => p.type === "timeZoneName")?.value;
-    if (offset) return `${city} · ${offset.replace("GMT", "UTC")}`;
-  } catch {
-    // Fallback to clean city name
-  }
-  return city;
-}
-
 export default function TrialConcierge({
   programs = defaultPrograms,
   contact = defaultContact,
@@ -159,8 +105,6 @@ export default function TrialConcierge({
   const [phoneRules, setPhoneRules] = useState<typeof import("./lib/trial-phone") | null>(null);
   const [note, setNote] = useState("");
   const [website, setWebsite] = useState("");
-  const [timezone, setTimezone] = useState("");
-  const [detectedTz, setDetectedTz] = useState("");
 
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [countryQuery, setCountryQuery] = useState("");
@@ -171,6 +115,8 @@ export default function TrialConcierge({
   const [submitted, setSubmitted] = useState<SubmissionSuccess | null>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
+  const courseTriggerRef = useRef<HTMLButtonElement>(null);
+  const courseMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (step === 2 && !phoneRules) {
@@ -201,17 +147,6 @@ export default function TrialConcierge({
   }
 
   useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz) {
-        setDetectedTz(tz);
-      }
-    } catch {
-      // Ignore environments without Intl timezone support
-    }
-  }, []);
-
-  useEffect(() => {
     if (!openMenu) return;
     function onPointerDown(e: MouseEvent) {
       const target = e.target as Node;
@@ -231,6 +166,17 @@ export default function TrialConcierge({
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
+  }, [openMenu]);
+
+  useEffect(() => {
+    if (openMenu !== "course") return;
+    const menu = courseMenuRef.current;
+    const option = menu?.querySelector<HTMLButtonElement>('[aria-selected="true"]') ??
+      menu?.querySelector<HTMLButtonElement>('[role="option"]');
+    if (option) {
+      option.focus({ preventScroll: true });
+      option.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
   }, [openMenu]);
 
   // The selector is only needed on the contact step.
@@ -259,14 +205,6 @@ export default function TrialConcierge({
       .sort((a, b) => Number(b.terms.includes(q)) - Number(a.terms.includes(q)));
   }, [countryQuery, countries]);
 
-  const timezoneList = useMemo(() => {
-    if (!detectedTz) return POPULAR_TIMEZONES;
-    return [
-      { id: detectedTz, label: formatTimeZoneShort(detectedTz) + " (Local)" },
-      ...POPULAR_TIMEZONES.filter((t) => t.id !== detectedTz),
-    ];
-  }, [detectedTz]);
-
   function selectTrack(trackId: string) {
     if (activeTrack !== trackId) {
       setActiveTrack(trackId);
@@ -279,6 +217,7 @@ export default function TrialConcierge({
     const owner = programs.find((p) => p.courses.some((c) => c.title === nextCourse));
     if (owner) setActiveTrack(owner.id);
     setOpenMenu(null);
+    courseTriggerRef.current?.focus({ preventScroll: true });
     if (fieldErrors.course) setFieldErrors((prev) => ({ ...prev, course: "" }));
   }
 
@@ -362,7 +301,6 @@ export default function TrialConcierge({
           studentAge: Number(studentAge),
           course,
           note: note.trim(),
-          timezone,
           website,
         }),
       });
@@ -398,7 +336,6 @@ export default function TrialConcierge({
     setStudentGender("");
     setTutorGender("");
     setCountryCode(DEFAULT_COUNTRY);
-    setTimezone("");
     setStep(1);
     setFirstName("");
     setLastName("");
@@ -469,22 +406,84 @@ export default function TrialConcierge({
     ? programs.filter((group) => group.id === activeTrack)
     : programs;
   const coursePicker = (
-    <div className="course-picker">
-      <select
-        aria-label="Choose Course"
+    <div
+      className="custom-select course-picker"
+      data-dropdown="course"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu((value) => value === "course" ? null : value);
+      }}
+    >
+      <button
+        type="button"
+        id="trial-course-trigger"
+        ref={courseTriggerRef}
+        className={openMenu === "course" ? "custom-trigger is-open" : "custom-trigger"}
+        aria-labelledby="trial-course-label trial-course-value"
+        aria-haspopup="listbox"
+        aria-expanded={openMenu === "course"}
+        aria-controls={openMenu === "course" ? "trial-course-menu" : undefined}
         aria-invalid={!!fieldErrors.course}
-        value={course}
-        onChange={(event) => handleCoursePick(event.target.value)}
-        required
+        aria-describedby={fieldErrors.course ? "trial-course-error" : undefined}
+        onClick={() => setOpenMenu(openMenu === "course" ? null : "course")}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setOpenMenu("course");
+          }
+        }}
       >
-        <option value="" disabled>Select a course</option>
-        {courseGroups.map((group) => (
-          <optgroup key={group.id} label={group.title}>
-            {group.courses.map((c) => <option key={c.slug} value={c.title}>{c.title}</option>)}
-          </optgroup>
-        ))}
-      </select>
-      <ChevronDown size={17} aria-hidden="true" />
+        <span id="trial-course-value" className={course ? "course-value truncate" : "course-value truncate is-placeholder"}>{course || "Select a course"}</span>
+        <ChevronDown size={16} className="custom-caret" aria-hidden="true" />
+      </button>
+      {openMenu === "course" && (
+        <div
+          id="trial-course-menu"
+          ref={courseMenuRef}
+          className="custom-menu course-menu"
+          role="listbox"
+          aria-label="Choose Course"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              event.stopPropagation();
+              setOpenMenu(null);
+              courseTriggerRef.current?.focus({ preventScroll: true });
+              return;
+            }
+            if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+            const index = options.indexOf(document.activeElement as HTMLButtonElement);
+            const next = event.key === "Home" ? 0 : event.key === "End" ? options.length - 1
+              : event.key === "ArrowDown" ? Math.min(index + 1, options.length - 1) : Math.max(index - 1, 0);
+            options[next]?.focus({ preventScroll: true });
+            options[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+          }}
+        >
+          {courseGroups.map((group) => (
+            <div key={group.id} className="custom-menu-group" role="group" aria-label={group.title}>
+              <div className="custom-menu-heading" aria-hidden="true">{group.title}</div>
+              {group.courses.map((c) => {
+                const selected = c.title === course;
+                return (
+                  <button
+                    key={c.slug}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    tabIndex={-1}
+                    className={selected ? "custom-option is-selected" : "custom-option"}
+                    onClick={() => handleCoursePick(c.title)}
+                  >
+                    <span>{c.title}</span>
+                    {selected && <Check size={15} aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 
@@ -544,9 +543,9 @@ export default function TrialConcierge({
 
             <div className="trial-course-row">
               <div className="concierge-group">
-                <span className="concierge-field-label">Course</span>
+                <span id="trial-course-label" className="concierge-field-label">Course</span>
                 {coursePicker}
-                {fieldErrors.course && <span className="field-err">{fieldErrors.course}</span>}
+                {fieldErrors.course && <span id="trial-course-error" className="field-err" role="alert">{fieldErrors.course}</span>}
               </div>
               <div className="concierge-group">
                 <label htmlFor="trial-age" className="concierge-field-label">Student Age</label>
@@ -760,7 +759,7 @@ export default function TrialConcierge({
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel-national"
-                    placeholder="WhatsApp number"
+                    placeholder="Phone number"
                     value={whatsapp}
                     dir="ltr"
                     aria-invalid={!!fieldErrors.whatsapp}
@@ -788,53 +787,6 @@ export default function TrialConcierge({
                   <MessageSquare size={14} aria-hidden="true" />
                   Additional Notes (Optional)
                 </label>
-                {/* Interactive custom Time Zone selector (auto-detected + editable) */}
-                <div className="custom-select is-tz" data-dropdown="timezone">
-                  <button
-                    type="button"
-                    className={openMenu === "timezone" ? "tz-trigger is-open" : "tz-trigger"}
-                    aria-haspopup="listbox"
-                    aria-expanded={openMenu === "timezone"}
-                    title="Choose your time zone"
-                    onClick={() => setOpenMenu(openMenu === "timezone" ? null : "timezone")}
-                  >
-                    <TimeZoneSvg />
-                    <span>{formatTimeZoneShort(timezone)}</span>
-                    <ChevronDown size={13} className="tz-caret" aria-hidden="true" />
-                  </button>
-                  {openMenu === "timezone" && (
-                    <div
-                      className="custom-menu is-up is-right"
-                      role="listbox"
-                      aria-label="Choose Time Zone"
-                    >
-                      <div className="custom-menu-heading">
-                        Time Zone
-                      </div>
-                      <div className="custom-menu-scroll">
-                        {timezoneList.map((tz) => {
-                          const selected = tz.id === timezone;
-                          return (
-                            <button
-                              key={tz.id}
-                              type="button"
-                              role="option"
-                              aria-selected={selected}
-                              className={selected ? "custom-option is-selected" : "custom-option"}
-                              onClick={() => {
-                                setTimezone(tz.id);
-                                setOpenMenu(null);
-                              }}
-                            >
-                              <span className="truncate">{tz.label}</span>
-                              {selected && <Check size={14} aria-hidden="true" />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
               </div>
               <textarea
                 id="trial-notes"

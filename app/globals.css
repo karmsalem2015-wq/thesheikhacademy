@@ -294,11 +294,12 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .trial-course-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(8rem,1fr);gap:1rem;align-items:start}
 .course-picker,.concierge-group,.concierge-card label{min-width:0}
 .course-picker{position:relative}
-.course-picker select{appearance:none;color:#fffcf3;background:#ffffff10;border:1px solid #ffffff30;border-radius:.75rem;font-size:.9375rem;height:46px;padding:0 2.25rem 0 .875rem;text-overflow:ellipsis;cursor:pointer}
-.course-picker select:invalid{color:#bcd3c6}
-.course-picker select[aria-invalid=true]{border-color:#f89880}
-.course-picker :is(option,optgroup){background:#07372a;color:white}
-.course-picker svg{position:absolute;top:50%;right:.875rem;transform:translateY(-50%);pointer-events:none;color:var(--gold)}
+.course-value{flex:1;min-width:0}
+.course-value.is-placeholder{color:#bcd3c6}
+.course-picker .custom-trigger[aria-invalid=true]{border-color:#f89880}
+.course-picker .custom-option{align-items:center;min-height:44px}
+.course-picker .custom-option span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.course-picker .custom-menu{overscroll-behavior:contain}
 .track-pills,.seg-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.625rem}
 .track-pills button,.concierge-card .seg-toggle label{display:flex;align-items:center;justify-content:center;gap:.625rem;min-height:46px;border-radius:.75rem;font-size:.875rem;font-weight:600;color:#eaf4ef;background:#ffffff09;border:1px solid #ffffff30;cursor:pointer;position:relative}
 .track-pills button{min-height:58px}
@@ -317,7 +318,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .custom-trigger:hover{border-color:rgba(247,205,115,.50);background:rgba(255,255,255,.10)}
 .custom-trigger.is-open{border-color:var(--gold);background:rgba(255,255,255,.11);box-shadow:0 0 0 3px rgba(247,205,115,.22)}
 .custom-caret{flex:none;color:var(--gold);transition:transform .25s ease}
-.custom-trigger.is-open .custom-caret,.tz-trigger.is-open .tz-caret{transform:rotate(180deg)}
+.custom-trigger.is-open .custom-caret{transform:rotate(180deg)}
 .custom-menu{position:absolute;left:0;right:0;top:calc(100% + .375rem);z-index:30;border-radius:1rem;padding:.375rem;background:rgba(3,31,23,.94);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(247,205,115,.36);box-shadow:0 22px 48px rgba(0,12,8,.68),inset 0 1px 0 rgba(255,255,255,.14);max-height:230px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(247,205,115,.45) transparent}
 .custom-menu.is-up{top:auto;bottom:calc(100% + .375rem);max-height:245px;display:flex;flex-direction:column;overflow:hidden}
 .custom-menu.is-right{left:auto;right:0;min-width:240px}
@@ -363,10 +364,6 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .phone-input-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,205,115,.22)}
 .dial-pill{flex:none;padding-inline:.625rem;height:42px;display:grid;place-items:center;font-size:.875rem;font-weight:700;color:var(--gold);background:rgba(247,205,115,.10);border-right:1px solid rgba(255,255,255,.14)}
 .concierge-card .phone-input-wrap input{border:none;border-radius:0;background:transparent;height:42px;box-shadow:none}
-.tz-trigger{display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:.25rem .625rem;border-radius:100px;background:rgba(247,205,115,.10);border:1px solid rgba(247,205,115,.30);color:#f9f1de;font-size:.75rem;font-weight:600}
-.tz-trigger svg:first-child{color:var(--gold)}
-.tz-caret{color:var(--gold);transition:transform .2s}
-.tz-trigger:hover,.tz-trigger.is-open{background:rgba(247,205,115,.20);border-color:var(--gold)}
 .field-err{color:#ffb3a1;font-size:.75rem;font-weight:600}
 .concierge-alert{padding:.5rem .75rem;border-radius:.75rem;background:rgba(220,76,56,.18);border:1px solid rgba(248,152,128,.45);color:#ffe4dc;font-size:.875rem;font-weight:600}
 .concierge-submit-row{margin-top:auto;display:flex;align-items:center;gap:.75rem}
@@ -682,13 +679,25 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   .duration-bar button{padding-inline:.375rem;gap:.25rem}
   .duration-bar svg{display:none}
   .concierge-card{padding:1.25rem;border-radius:1.5rem}
-  .concierge-duo,.concierge-phone-grid,.concierge-ticket{grid-template-columns:1fr}
-  .trial-course-row{grid-template-columns:1fr;gap:.625rem}
+  .concierge-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .concierge-ticket{grid-template-columns:1fr}
+  .concierge-phone-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .trial-course-row{grid-template-columns:minmax(0,1.35fr) minmax(6.25rem,1fr);gap:.5rem}
+  .trial-course-row .concierge-field-label,.concierge-duo .concierge-field-label,.concierge-duo label{font-size:.8125rem}
+  .concierge-card .concierge-duo input{padding-inline:.55rem;font-size:.875rem}
+  .concierge-card .age-stepper{grid-template-columns:32px minmax(0,1fr) 32px}
+  .concierge-card .age-stepper input,.concierge-card .age-stepper input:focus{font-size:.875rem}
+  .course-picker .custom-trigger{padding-inline:.625rem;gap:.375rem;font-size:.875rem}
+  .course-picker .custom-menu,.country-menu{width:min(280px,calc(100vw - 4.5rem));max-width:none;right:auto;left:0}
+  .custom-select[data-dropdown="country"] .custom-trigger{gap:.3rem;padding-inline:.5rem;font-size:.875rem}
+  .custom-select[data-dropdown="country"] .custom-trigger .option-dial{display:none}
+  .custom-select[data-dropdown="country"] .custom-trigger .country-flag{width:20px;height:14px}
+  .custom-select[data-dropdown="country"] .custom-trigger .custom-caret{width:13px}
+  .concierge-phone-grid .dial-pill{padding-inline:.4rem;font-size:.8125rem}
   .concierge-head{gap:.375rem;padding-bottom:.625rem}
   .concierge-tabs{gap:.75rem}
   .concierge-card .concierge-cta{font-size:.875rem;white-space:normal;padding:.5rem .75rem;min-height:48px;flex:auto}
   .concierge-card .seg-toggle label,.track-pills{gap:.375rem}
-  .custom-select.is-tz .custom-menu.is-right{right:auto;left:0;min-width:min(240px,72vw)}
   .concierge-submit-row{flex-direction:column-reverse;align-items:stretch}
   .concierge-back{min-height:44px}
   .custom-menu.is-right{left:auto;right:0;min-width:210px;max-width:calc(100vw - 4rem)}
