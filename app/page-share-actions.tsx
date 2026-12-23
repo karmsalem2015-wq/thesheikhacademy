@@ -1,0 +1,28 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowLeft, Share2 } from "lucide-react";
+import "./page-share-actions.css";
+
+export default function PageShareActions({listHref,listLabel,title,url}: {listHref:string;listLabel:string;title:string;url:string}) {
+  const [message,setMessage] = useState("");
+  const [manual,setManual] = useState(false);
+  async function share() {
+    setMessage("");
+    setManual(false);
+    if (typeof navigator.share === "function") {
+      try { await navigator.share({title,url}); return; }
+      catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); setMessage("Link copied"); }
+    catch { setManual(true); setMessage("Copy the link below"); }
+  }
+  return <div className="page-share">
+    <div className="page-share-buttons">
+      <a href={listHref}><ArrowLeft size={16} aria-hidden="true"/>{listLabel}</a>
+      <button type="button" onClick={share}><Share2 size={16} aria-hidden="true"/>Share</button>
+    </div>
+    <span role="status" aria-live="polite">{message}</span>
+    {manual && <input aria-label="Page link" readOnly value={url} onFocus={event=>event.currentTarget.select()}/>}
+  </div>;
+}

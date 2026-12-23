@@ -130,10 +130,12 @@ export default async function Home() {
               </div>
               <div className="founder-panel" data-reveal="right" data-delay="1">
                 <div>
-                  <div className="label" data-reveal="up" data-delay="1">About the founder</div>
-                  <h2 data-reveal="heading" data-delay="2">
-                    Sheikh Muhammad <em>Othman Al-Tawil</em>
-                  </h2>
+                  <div className="founder-heading">
+                    <div className="label" data-reveal="up" data-delay="1">About the founder</div>
+                    <h2 data-reveal="heading" data-delay="2">
+                      Sheikh Muhammad <em>Othman Al-Tawil</em>
+                    </h2>
+                  </div>
                   <p className="founder-intro" data-reveal="up" data-delay="2">
                     Visionary founder of The Sheikh Academy, dedicated to helping non-Arabic
                     speakers worldwide connect deeply with the Quran, Arabic language, and Islamic

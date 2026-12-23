@@ -1,0 +1,7 @@
+.page-share{margin-top:1rem;min-width:0}
+.page-share-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.page-share-buttons :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid #f7cd735c;border-radius:999px;padding:.45rem .95rem;min-height:44px;font-size:.875rem;font-weight:700;color:#f7cd73;background:#f7cd730c}
+.page-share-buttons :is(a,button):hover{background:#f7cd7328;color:#fff}
+.page-share [role=status]{display:block;font-size:.875rem;color:#f7cd73}
+.page-share [role=status]:empty{display:none}
+.page-share input{margin-top:.35rem;width:100%;color:#083a2c;background:white;border-radius:.5rem;padding:.5rem;font-size:16px}

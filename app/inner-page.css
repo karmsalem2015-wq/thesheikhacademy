@@ -179,3 +179,38 @@
 .policy-content{max-width:780px;display:grid;gap:1.25rem}.policy-content section{padding:1.25rem 0;border-bottom:1px solid var(--line)}.policy-content h2{margin:0 0 .7rem}.policy-content p{line-height:1.8;color:#425c51}.contact-options{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:767px){.contact-options{grid-template-columns:1fr}}
 
 @media(min-width:768px){.booking-route .booking-info{grid-column:1;grid-row:1}.booking-route .concierge-card{grid-column:2;grid-row:1}}
+
+.inner-page .academy-intro p,.inner-page .contact-lead,.inner-page .track-intro,
+.inner-page .about-founder p,.inner-page .info-grid p,.inner-page .catalog-card p,
+.inner-page .academy-purpose-card p,.inner-page .academy-lesson-grid p,
+.inner-page .academy-cta p,.inner-page .booking-benefits p,
+.inner-page .policy-content p,.inner-page .home-stories p,.inner-page .about-founder blockquote{font-size:var(--editorial-copy)}
+.inner-page .catalog-card h2,.inner-page .info-grid :is(h2,h3),
+.inner-page .academy-purpose-title h3,.inner-page .academy-lesson-grid h3,
+.inner-page .home-stories h3{font-size:var(--editorial-heading);font-weight:700}
+.inner-page .about-founder blockquote{font-weight:700}
+@media(max-width:767px){
+  .academy-banner .academy-intro h1{max-width:none;font-size:clamp(1.625rem,7.8vw,2.375rem);white-space:nowrap;text-wrap:nowrap}
+}
+
+@media(max-width:767px){
+  .academy-portrait figcaption strong{font-size:clamp(.875rem,4.1vw,1.0625rem);white-space:nowrap;max-width:100%;text-wrap:nowrap}
+}
+
+/* Contact: a clear booking area first, then compact direct contact links. */
+.contact-form-wrap{margin-top:0}
+.contact-methods{margin-top:clamp(2rem,4vw,3rem);padding-top:clamp(1.75rem,3vw,2.5rem);border-top:1px solid var(--line)}
+.contact-method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.contact-method-card{min-width:0;display:flex;flex-direction:column;gap:.65rem;padding:1rem 1.1rem;border:1px solid #e2dbcb;border-radius:1.1rem;background:linear-gradient(145deg,#fffefb,#f7f3e8);box-shadow:0 10px 24px #183f290d;color:var(--green)}
+.contact-method-card:hover{border-color:#d5aa4b;box-shadow:0 14px 30px #183f291c}
+.contact-method-head{display:flex;align-items:center;gap:.65rem;min-width:0}
+.contact-method-head .academy-icon{width:36px;height:36px;border-radius:.7rem}
+.contact-method-head .academy-icon svg{width:19px;height:19px}
+.contact-method-head h3{font-size:1rem;font-weight:700;margin:0;flex:1}
+.contact-method-head>svg{color:#94661e}
+.contact-method-card p{font-size:.875rem;line-height:1.5;margin:0;color:#486256;overflow-wrap:anywhere}
+@media(max-width:767px){
+  .contact-form-wrap .concierge-card{order:-1}
+  .contact-method-grid{grid-template-columns:1fr;gap:.75rem}
+  .contact-method-card{padding:.85rem 1rem}
+}

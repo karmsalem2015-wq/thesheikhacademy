@@ -543,7 +543,7 @@ export default function TrialConcierge({
       <div className="concierge-head">
         <div>
           <h3>Book Your Free Trial</h3>
-          <p className="trial-promise"><Gift size={16} aria-hidden="true" />2 free classes · 30 minutes each · No card required</p>
+          <p className="trial-promise"><Gift size={16} aria-hidden="true" />2 free classes · 30 min each</p>
         </div>
         <div className="concierge-tabs" role="group" aria-label="Booking steps">
           {([1, 2] as const).map((n) => (

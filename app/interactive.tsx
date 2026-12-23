@@ -275,8 +275,9 @@ export function Whatsapp() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner");
+    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner, .reading-cover");
     const footer = document.getElementById("footer");
+    const trial = document.getElementById("trial");
     let frame = 0;
     function sync() {
       frame = 0;
@@ -284,7 +285,9 @@ export function Whatsapp() {
       const footerRect = footer?.getBoundingClientRect();
       const afterHero = heroRect ? heroRect.bottom <= 0 : window.scrollY > 140;
       const footerVisible = Boolean(footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0);
-      setVisible(afterHero && !footerVisible);
+      const trialRect = document.getElementById("trial")?.getBoundingClientRect();
+      const trialVisible = Boolean(trialRect && trialRect.top < window.innerHeight && trialRect.bottom > 0);
+      setVisible(afterHero && !footerVisible && !trialVisible);
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -295,6 +298,7 @@ export function Whatsapp() {
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : undefined;
     if (hero) observer?.observe(hero);
     if (footer) observer?.observe(footer);
+    if (trial) observer?.observe(trial);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       observer?.disconnect();

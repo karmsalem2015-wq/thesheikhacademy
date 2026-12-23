@@ -4,6 +4,7 @@ import { articles } from "../articles";
 import { classSessions, contact } from "../content";
 import { courseImageProps, mediaUrl } from "../media";
 import PricingSection from "../pricing-section";
+import PageShareActions from "../page-share-actions";
 import { getPricingData } from "../site-data";
 import { coursePageRoutes, type CoursePageRoute } from "./course-routes";
 import { type CoursePageContent } from "./course-content";
@@ -93,6 +94,11 @@ export default async function CourseSingle({ course, details }: { course: Course
             <span className="eyebrow">{course.track}</span>
             <h1>{course.title}</h1>
             <p className="course-hero-promise">{details.promise}</p>
+          </div>
+          <figure className="course-hero-art">
+            <img {...courseImageProps(course.pageSlug)} sizes="(max-width: 767px) 90vw, (max-width: 1023px) min(76vw, 640px), min(32vw, 640px)" alt={course.imageAlt} fetchPriority="high" decoding="async" />
+          </figure>
+          <div className="course-hero-details">
             <dl className="course-meta-strip">
               <div><dt>Level</dt><dd>{details.level}</dd></div>
               <div><dt>Format</dt><dd>One-to-one, live</dd></div>
@@ -103,10 +109,8 @@ export default async function CourseSingle({ course, details }: { course: Course
               <a href={bookHref} className="control gold">Book a Free Trial <ArrowRight size={18} aria-hidden="true" /></a>
               <a href="/pricing/" className="text-link">See plans and prices <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
+            <PageShareActions listHref="/courses/" listLabel="All courses" title={course.title} url={courseUrl} />
           </div>
-          <figure className="course-hero-art">
-            <img {...courseImageProps(course.pageSlug)} sizes="(max-width: 767px) 90vw, (max-width: 1023px) min(76vw, 640px), min(32vw, 640px)" alt={course.imageAlt} fetchPriority="high" decoding="async" />
-          </figure>
         </div>
       </div>
 

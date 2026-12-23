@@ -9,6 +9,7 @@ import { mediaSrcSet, mediaUrl } from "../media";
 import { coursePageContent } from "../courses/course-content";
 import { getBlogsData } from "../site-data";
 import SiteFooter from "../site-footer";
+import PageShareActions from "../page-share-actions";
 import "./reading.css";
 
 export const revalidate = 86400;
@@ -270,7 +271,7 @@ export default async function ArticlePage({ params }: Props) {
         <article className="reading">
           <div className="reading-cover" data-stage="">
             <div className="shell">
-              <div>
+              <div className="reading-intro">
                 <nav className="reading-breadcrumb" aria-label="Breadcrumb">
                   <ol>
                     <li><a href="/">Home</a><ChevronRight size={12} aria-hidden="true" /></li>
@@ -282,14 +283,6 @@ export default async function ArticlePage({ params }: Props) {
                 <p className="eyebrow" data-reveal="up" data-delay="1">{article.category}</p>
                 <h1 data-reveal="heading" data-delay="2">{article.title}</h1>
                 <p className="reading-standfirst">{inline(article.standfirst)}</p>
-                <div className="reading-byline">
-                  <p>Written by <a href="/about/">The Sheikh Academy editorial team</a></p>
-                  <p className="reading-date">
-                    {article.originalDate && <>Published <time dateTime={article.originalDate}>{dateLabel(article.originalDate)}</time><span aria-hidden="true"> · </span></>}
-                    {article.modifiedDate !== article.originalDate && <>Updated <time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time><span aria-hidden="true"> · </span></>}
-                    <span>{readingTime} min read</span>
-                  </p>
-                </div>
               </div>
               <img
                 src={mediaUrl(article.art, 800)}
@@ -302,6 +295,15 @@ export default async function ArticlePage({ params }: Props) {
                 data-reveal="right"
                 data-delay="2"
               />
+              <div className="reading-byline">
+                  <p>Written by <a href="/about/">The Sheikh Academy editorial team</a></p>
+                  <p className="reading-date">
+                    {article.originalDate && <>Published <time dateTime={article.originalDate}>{dateLabel(article.originalDate)}</time><span aria-hidden="true"> · </span></>}
+                    {article.modifiedDate !== article.originalDate && <>Updated <time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time><span aria-hidden="true"> · </span></>}
+                    <span>{readingTime} min read</span>
+                  </p>
+                <PageShareActions listHref="/blogs/" listLabel="All articles" title={article.title} url={url} />
+              </div>
             </div>
           </div>
           <div className="reading-body">

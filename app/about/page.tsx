@@ -23,7 +23,7 @@ export default async function About() {
           <div>
             <div className="eyebrow" data-reveal="up">About us</div>
             <h1 data-reveal="heading" data-delay="1">The Sheikh <em>Academy</em></h1>
-            <p data-reveal="up" data-delay="2">Sheikh Muhammad Othman Al-Tawil founded the academy to help students understand the words they recite. Children and adults learn Quran, Arabic and Islamic studies in private online lessons, with explanations in English.</p>
+            <p data-reveal="up" data-delay="2">We help children and adults understand the Quran, Arabic and Islamic studies through private online lessons taught in English.</p>
             <div className="academy-intro-actions" data-reveal="up" data-delay="3">
               <TrialButton icon="calendar" />
               <a className="control secondary" href="/courses/"><BookOpen size={18} aria-hidden="true" /> Explore Courses</a>

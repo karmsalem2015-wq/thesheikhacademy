@@ -9,12 +9,10 @@ import {
   BookOpen,
   BookOpenText,
   ChevronDown,
-  Compass,
   Feather,
   FileText,
   GraduationCap,
   HeartHandshake,
-  Landmark,
   Languages,
   MessageCircle,
   MoonStar,
@@ -22,8 +20,11 @@ import {
   PenTool,
   ScrollText,
   Smile,
-  Sparkles,
-  Sun,
+  Mic,
+  ListTree,
+  ShieldCheck,
+  Map,
+  BookOpenCheck,
   type LucideIcon,
 } from "lucide-react";
 import type { MenuGroup } from "./catalog";
@@ -54,21 +55,21 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 };
 
 const COURSE_SLUG_ICONS: Record<string, LucideIcon> = {
-  "master-the-art-of-quran-recitation": BookOpen,
+  "quran-recitation": Mic,
   "quran-for-kids": Smile,
-  "memorize-the-quran-effectively": BookMarked,
+  "quran-memorization": BookMarked,
   "noorani-qaida-for-adults": BookA,
-  "quranic-tafsir-made-simple": ScrollText,
-  "arabic-for-beginners-course": Languages,
-  "quranic-arabic": Sparkles,
+  "quranic-tafsir": BookOpenText,
+  "arabic-for-beginners": Languages,
+  "quranic-arabic": BookOpenCheck,
   "conversational-arabic": MessageCircle,
-  "arabic-grammar-made-easy-course": GraduationCap,
-  "arabic-calligraphy-workshop-course": PenTool,
-  "islamic-studies-program-course": Compass,
-  "foundations-of-islamic-beliefs-course": Sun,
-  "hadith-studies-course": ScrollText,
-  "prophetic-seerah-course": Landmark,
-  "fiqh-of-worship-course": HeartHandshake,
+  "arabic-grammar": ListTree,
+  "arabic-calligraphy": PenTool,
+  "islamic-studies-program": GraduationCap,
+  "islamic-beliefs": ShieldCheck,
+  "hadith-studies": ScrollText,
+  "prophetic-seerah": Map,
+  "fiqh-of-worship": HeartHandshake,
 };
 
 const ART_FALLBACK_ICONS: Record<SceneArt, LucideIcon> = {
@@ -76,7 +77,7 @@ const ART_FALLBACK_ICONS: Record<SceneArt, LucideIcon> = {
   kids: Smile,
   quran: BookMarked,
   arabic: PenTool,
-  meaning: Sparkles,
+  meaning: BookOpenCheck,
   islam: MoonStar,
   qaida: BookA,
   conversation: MessageCircle,
@@ -84,8 +85,7 @@ const ART_FALLBACK_ICONS: Record<SceneArt, LucideIcon> = {
 
 function resolveItemIcon(isBlog: boolean, href: string, art: SceneArt): LucideIcon {
   if (isBlog) return FileText;
-  const hashIndex = href.indexOf("#");
-  const slug = hashIndex >= 0 ? href.slice(hashIndex + 1) : "";
+  const slug = href.split(/[?#]/)[0].split("/").filter(Boolean).pop() ?? "";
   return COURSE_SLUG_ICONS[slug] ?? ART_FALLBACK_ICONS[art] ?? BookOpen;
 }
 

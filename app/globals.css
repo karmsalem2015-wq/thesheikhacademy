@@ -31,7 +31,7 @@ header .shell {height:var(--bar)}
 nav {display:flex;align-items:center;gap:clamp(.875rem,1.85vw,2rem);font-size:.9rem;font-weight:600}
 nav a,nav button,.mobile-toggle {display:flex;align-items:center;gap:.25rem;min-height:44px;position:relative}
 nav a:hover,nav button:hover,nav [aria-current]{color:var(--gold)}
-nav [aria-current]:after{position:absolute;content:"";height:1px;background:var(--gold);bottom:0;inset-inline:0}
+header nav :is(a,button)[aria-current]:after{position:absolute;content:"";height:1px;background:var(--gold);bottom:0;inset-inline:0}
 .mobile-toggle {display:none}
 .control {display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:100px;height:54px;padding:0 1.5rem;font-size:.9375rem;font-weight:750;white-space:nowrap}
 .header-cta {height:46px;font-size:.875rem;padding-inline:1.25rem}
@@ -280,6 +280,7 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 .trial-promise svg{color:var(--gold)}
 .concierge-tabs{display:flex;align-items:center;gap:.625rem}
 .concierge-tabs button{min-height:44px;display:flex;align-items:center;gap:.4rem;font-size:.875rem;color:#bdd3c8;font-weight:600}
+
 .concierge-tabs button+button:before{content:"";width:1.25rem;height:1px;background:#ffffff40;margin-right:.25rem}
 .concierge-tabs button span{border:1px solid #ffffff45;border-radius:50%;display:grid;place-items:center;width:24px;height:24px;font-size:.8125rem}
 .concierge-tabs [aria-current],.concierge-tabs button:hover{color:var(--gold)}
@@ -790,3 +791,27 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
 
 
 .booking-handoff{display:grid;gap:.5rem;margin-top:.65rem}.booking-handoff p{font-size:.875rem;line-height:1.5}.booking-handoff .text-link{font-size:.875rem;font-weight:750;color:inherit;text-decoration:underline}.booking-handoff .text-link svg{color:inherit}
+
+/* Editorial type: descriptions use a stable 14px; display headings and
+   approved homepage hierarchy, control sizes and pricing amounts stay intact. */
+:root{--editorial-copy:.875rem;--editorial-heading:1rem}
+main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--editorial-copy)}
+
+@media(max-width:767px){
+  .concierge-head{flex-direction:column;align-items:center;text-align:center}
+  .concierge-head>div:first-child{width:100%}
+  .concierge-head .trial-promise{justify-content:center;text-align:center}
+  .concierge-tabs{justify-content:center}
+}
+
+/* On phones the existing portrait becomes part of the biography, without
+   duplicating the image or changing the desktop composition. */
+@media(max-width:767px){
+  .founder-grid{padding:1.25rem;border-radius:1.5rem;background:linear-gradient(155deg,rgba(255,255,255,.07) 0%,rgba(3,28,20,.46) 100%);backdrop-filter:blur(18px) saturate(145%);border:1px solid rgba(247,205,115,.24);box-shadow:0 24px 52px -18px rgba(0,12,8,.62),inset 0 1px 0 rgba(255,255,255,.14);gap:1rem}
+  .founder-panel,.founder-panel>div:first-child{display:contents}
+  .founder-heading{order:1;min-width:0}
+  .founder-grid>.portrait{order:2;width:100%;max-width:none}
+  .founder-panel .founder-intro{order:3;margin-top:0}
+  .founder-panel .founder-cards{order:4}
+  .founder-panel .founder-actions{order:5}
+}
