@@ -16,7 +16,7 @@ h1,h2,h3,.benefit strong,.steps span{font-family:var(--garamond),serif;text-wrap
 .hero:before {background:linear-gradient(90deg,#001e18eb 0%,#00261ed1 20%,#00271e70 43%,transparent 64%),linear-gradient(180deg,#00150fd9,transparent 35%,transparent 80%,#00130e66)}
 .hero:after {background:linear-gradient(#080a0a40,#080a0a40),var(--pattern-bg) left center/800px auto;mix-blend-mode:screen;opacity:.16;mask-image:linear-gradient(90deg,black,transparent 42%)}
 header {position:fixed;inset:0 0 auto;z-index:15;color:#fff;transition:background-color .32s,box-shadow .32s,backdrop-filter .32s}
-header[data-solid=true] {background:rgba(24,55,35,.87);backdrop-filter:blur(17px) saturate(128%);box-shadow:0 5px 18px #02190e22}
+header[data-solid=true] {background:rgba(5,45,34,.97);backdrop-filter:blur(17px) saturate(128%);box-shadow:0 5px 18px #02190e22}
 header .brand img {filter:url(#brand-ink)}
 header nav :is(a,button){white-space:nowrap;gap:.45rem;text-shadow:0 1px 5px #001c16}
 header nav svg:first-child {width:17px;height:17px;stroke-width:1.7;color:#f5cf86;transition:transform .3s}
@@ -837,10 +837,10 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
 }
 
 @media(max-width:767px){
-  .hero::after{opacity:.22}
-  .founder::before{opacity:.15}
-  .pricing-band::before{opacity:.13}
-  .faq::before{opacity:.21}
-  .benefits{background-image:linear-gradient(#080a0a1a,#080a0a1a),linear-gradient(105deg,#062d20df,#0c452fce,#062d20df),var(--pattern-bg)}
-  .closing{background-image:linear-gradient(#080a0a26,#080a0a26),linear-gradient(90deg,#00281b80,#002519df 50%,#00281b80),var(--pattern-bg)}
+  .hero::after{opacity:.28}
+  .founder::before{opacity:.20}
+  .pricing-band::before{opacity:.18}
+  .faq::before{opacity:.26}
+  .benefits{background-image:linear-gradient(#080a0a1a,#080a0a1a),linear-gradient(105deg,#062d20d0,#0c452fbe,#062d20d0),var(--pattern-bg)}
+  .closing{background-image:linear-gradient(#080a0a26,#080a0a26),linear-gradient(90deg,#00281b80,#002519d0 50%,#00281b80),var(--pattern-bg)}
 }

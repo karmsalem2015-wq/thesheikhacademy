@@ -258,6 +258,6 @@
 }
 
 @media(max-width:767px){
-  .inner-banner{background-image:linear-gradient(#080a0a1f,#080a0a1f),linear-gradient(115deg,#03271fee,#0a472fdb),var(--pattern-bg)}
-  .academy-cta{background-image:linear-gradient(#080a0a1f,#080a0a1f),linear-gradient(120deg,#042c22eb,#0a4b34df),var(--pattern-bg)}
+  .inner-banner{background-image:linear-gradient(#080a0a1f,#080a0a1f),linear-gradient(115deg,#03271fdf,#0a472fc9),var(--pattern-bg)}
+  .academy-cta{background-image:linear-gradient(#080a0a1f,#080a0a1f),linear-gradient(120deg,#042c22df,#0a4b34cf),var(--pattern-bg)}
 }
