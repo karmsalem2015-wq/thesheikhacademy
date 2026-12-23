@@ -30,10 +30,10 @@ export const MEDIA = {
     sizes: "(max-width: 767px) 82px, 110px",
   },
   founder: {
-    file: "founder",
-    widths: [360, 600] as const,
-    width: 600,
-    height: 667,
+    file: "founder-v2",
+    widths: [360, 600, 900] as const,
+    width: 900,
+    height: 995,
     sizes: "(max-width: 767px) min(84vw, 320px), (max-width: 1023px) 340px, min(32vw, 420px)",
   },
   heroMobile: {

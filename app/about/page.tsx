@@ -29,38 +29,66 @@ export default async function About() {
             <a className="control gold" href="/courses/" data-reveal="up" data-delay="3">Explore Courses <ArrowRight size={18} /></a>
           </div>
           <figure className="academy-portrait" data-reveal="right" data-delay="2">
-            <img src={mediaUrl("founder", 600)} srcSet={mediaSrcSet("founder", MEDIA.founder.widths)}
-              sizes="(max-width:767px) 200px, min(26vw, 340px)" width={600} height={667} alt="" fetchPriority="high" />
-            <figcaption>Sheikh Muhammad Othman Al-Tawil<small>Founder · Al-Azhar University graduate</small></figcaption>
+            <img
+              src={mediaUrl(MEDIA.founder.file, 600)}
+              srcSet={mediaSrcSet(MEDIA.founder.file, MEDIA.founder.widths)}
+              sizes="(max-width: 767px) min(84vw, 320px), min(32vw, 370px)"
+              width={MEDIA.founder.width}
+              height={MEDIA.founder.height}
+              alt="Sheikh Muhammad Othman Al-Tawil"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <figcaption>
+              <span className="academy-portrait-role"><GraduationCap aria-hidden="true" /> Founder &amp; Lead Teacher</span>
+              <strong>Sheikh Muhammad Othman Al-Tawil</strong>
+              <small>Al-Azhar University graduate</small>
+            </figcaption>
           </figure>
         </div>
       </div>
       <dl className="shell academy-stats" aria-label="Academy at a glance">
         {stats.map(({ label, value, Icon }) => (
-          <div key={label} data-reveal-self="card">
-            <dt><Icon aria-hidden="true" />{label}</dt>
+          <div className="academy-stat" key={label} data-reveal-self="card">
+            <dt><span className="academy-icon"><Icon aria-hidden="true" /></span><span>{label}</span></dt>
             <dd>{value}</dd>
           </div>
         ))}
       </dl>
-      <section className="shell academy-purpose" aria-label="Our mission and vision" data-stage="">
-        <div data-reveal="left">
-          <h2><Compass aria-hidden="true" />Our Mission</h2>
-          <p>We help students who speak other languages connect with the Quran, learn Arabic and understand Islamic teachings. Our teachers explain each step in familiar words and give every student time to ask questions.</p>
+      <section className="shell academy-purpose" aria-labelledby="academy-purpose-heading" data-stage="">
+        <div className="academy-section-heading">
+          <div className="label" data-reveal="up">Our purpose</div>
+          <h2 id="academy-purpose-heading" data-reveal="heading" data-delay="1">A meaningful education, rooted in faith</h2>
         </div>
-        <div data-reveal="right" data-delay="1">
-          <h2><Telescope aria-hidden="true" />Our Vision</h2>
-          <p>We want families everywhere to have access to Islamic education in a language they understand, so they can carry what they learn from the Quran into everyday life.</p>
+        <div className="academy-purpose-grid">
+          <div className="academy-purpose-card" data-reveal="left">
+            <div className="academy-purpose-title"><span className="academy-icon"><Compass aria-hidden="true" /></span><h3>Our Mission</h3></div>
+            <p>We help students who speak other languages connect with the Quran, learn Arabic and understand Islamic teachings. Our teachers explain each step in familiar words and give every student time to ask questions.</p>
+          </div>
+          <div className="academy-purpose-card" data-reveal="right" data-delay="1">
+            <div className="academy-purpose-title"><span className="academy-icon"><Telescope aria-hidden="true" /></span><h3>Our Vision</h3></div>
+            <p>We want families everywhere to have access to Islamic education in a language they understand, so they can carry what they learn from the Quran into everyday life.</p>
+          </div>
         </div>
       </section>
       <section className="shell inner-content academy-approach" data-stage="">
-        <h2 data-reveal="heading">What happens in a lesson?</h2>
-        <div className="info-grid">
-          <div data-reveal-self="card"><Video /><h3>Meet one-to-one</h3><p>Join your teacher on Zoom. Tell them what you already know and what you want to work on.</p></div>
-          <div data-reveal-self="card"><BookOpen /><h3>Practice together</h3><p>Read a passage, try a conversation or explore a question about faith. Your teacher adapts the pace as you go.</p></div>
-          <div data-reveal-self="card"><MessageCircle /><h3>Leave with a next step</h3><p>Review corrections with your teacher and choose a manageable task to practice before your next class.</p></div>
+        <div className="academy-section-heading">
+          <div className="label" data-reveal="up">Your learning experience</div>
+          <h2 data-reveal="heading" data-delay="1">What happens in a lesson?</h2>
         </div>
-        <div className="academy-actions" data-reveal-self="up"><TrialButton /><a className="text-link" href="/#classes">Watch our teachers in action <ArrowRight size={18} /></a></div>
+        <div className="info-grid academy-lesson-grid">
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><Video aria-hidden="true" /></span><span aria-hidden="true">01</span></div><h3>Meet one-to-one</h3><p>Join your teacher on Zoom. Tell them what you already know and what you want to work on.</p></div>
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><BookOpen aria-hidden="true" /></span><span aria-hidden="true">02</span></div><h3>Practice together</h3><p>Read a passage, try a conversation or explore a question about faith. Your teacher adapts the pace as you go.</p></div>
+          <div data-reveal-self="card"><div className="academy-lesson-top"><span className="academy-icon"><MessageCircle aria-hidden="true" /></span><span aria-hidden="true">03</span></div><h3>Leave with a next step</h3><p>Review corrections with your teacher and choose a manageable task to practice before your next class.</p></div>
+        </div>
+        <div className="academy-cta" data-reveal-self="up">
+          <div>
+            <div className="eyebrow">Start your journey</div>
+            <h2>Ready to learn with us?</h2>
+            <p>Meet a teacher and discover the right starting point for you or your child.</p>
+          </div>
+          <div className="academy-actions"><TrialButton /><a className="text-link" href="/#classes">Watch our teachers in action <ArrowRight size={18} /></a></div>
+        </div>
       </section>
     </InnerPage>
   );

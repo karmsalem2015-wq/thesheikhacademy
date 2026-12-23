@@ -156,65 +156,13 @@ for (const [width, limit] of [
   });
 }
 
-// Founder portrait: seamlessly replace the old top-right dark badge (x>=608, y<=188)
-// using the uniform adjacent soft-focus wall pixels, then crop gently to 720x800 (9:10)
-// so the Sheikh's face & glasses have generous breathing room while our new logo sits cleanly in the corner.
-async function buildCleanFounderBuffer() {
-  const { data, info } = await sharp("planning/about-the-founder.webp")
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const w = info.width;
-  const h = info.height;
-  const outBuf = Buffer.from(data);
-
-  // Old badge region is x=[608..799], y=[0..188]. Extend patch slightly with a 12px feather.
-  const x0 = 598;
-  const y1 = 196;
-  const feather = 12;
-
-  for (let y = 0; y < y1 + feather; y++) {
-    for (let x = x0 - feather; x < w; x++) {
-      // Sample left edge (x = x0 - feather) at same y, and bottom edge (y = y1 + feather) at same x
-      const sx = Math.max(0, x0 - feather);
-      const sy = Math.min(h - 1, y1 + feather);
-      const leftIdx = (Math.min(y, sy) * w + sx) * 4;
-      const botIdx = (sy * w + Math.max(x, sx)) * 4;
-
-      const dx = Math.max(0, x - (x0 - feather));
-      const dy = Math.max(0, (y1 + feather) - y);
-      const wLeft = 1 / (dx + 1);
-      const wBot = 1 / (dy + 1);
-      const sum = wLeft + wBot;
-
-      const rFill = Math.round((data[leftIdx] * wLeft + data[botIdx] * wBot) / sum);
-      const gFill = Math.round((data[leftIdx + 1] * wLeft + data[botIdx + 1] * wBot) / sum);
-      const bFill = Math.round((data[leftIdx + 2] * wLeft + data[botIdx + 2] * wBot) / sum);
-
-      // Compute smooth blend alpha (1 inside badge zone, tapering to 0 across feather)
-      const ax = Math.min(1, Math.max(0, (x - (x0 - feather)) / feather));
-      const ay = Math.min(1, Math.max(0, ((y1 + feather) - y) / feather));
-      const alpha = ax * ay;
-
-      const idx = (y * w + x) * 4;
-      outBuf[idx] = Math.round(data[idx] * (1 - alpha) + rFill * alpha);
-      outBuf[idx + 1] = Math.round(data[idx + 1] * (1 - alpha) + gFill * alpha);
-      outBuf[idx + 2] = Math.round(data[idx + 2] * (1 - alpha) + bFill * alpha);
-    }
-  }
-
-  return sharp(outBuf, { raw: { width: w, height: h, channels: 4 } })
-    .extract({ left: 40, top: 0, width: 720, height: 800 })
-    .png()
-    .toBuffer();
-}
-
-const cleanFounderBuf = await buildCleanFounderBuffer();
+// Founder portrait: approved replacement, preserve the original proportions and face.
 for (const [width, limit] of [
   [360, 24_000],
   [600, 44_000],
+  [900, 80_000],
 ]) {
-  await encode(cleanFounderBuf, "founder", width, {
+  await encode("planning/about-the-founder-v2.webp", "founder-v2", width, {
     maxQuality: 84,
     limit,
   });
