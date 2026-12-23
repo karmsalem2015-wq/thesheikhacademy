@@ -51,13 +51,14 @@ export default function ClassSessions({
 
   const actualPoster = clip ? clip.webm.replace("/videos/", "/media/lesson-").replace(/\.webm$/, ".webp") : undefined;
   const courseRoute = coursePageRoutes.find(c => c.title === active.course);
-  const posterSrc = active.poster || actualPoster || courseRoute?.image || mediaUrl(active.art, 960);
-  const posterSrcSet = active.poster || actualPoster || courseRoute
+  const coursePoster = courseRoute ? courseImageProps(courseRoute.pageSlug) : undefined;
+  const posterSrc = coursePoster?.src || active.poster || actualPoster || mediaUrl(active.art, 960);
+  const posterSrcSet = coursePoster?.srcSet ?? (active.poster || actualPoster
     ? undefined
     : mediaSrcSet(
         active.art,
         active.art === "hero" ? [640, 800, 960, 1200] : STAGE_WIDTHS,
-      );
+      ));
 
   function selectSession(index: number) {
     if (index !== activeIndex) {
@@ -210,8 +211,8 @@ export default function ClassSessions({
                   >
                     <span className="playlist-thumb">
                       <img
-                        src={lessonThumb || item.poster || thumb.src}
-                        srcSet={lessonThumb || item.poster ? undefined : thumb.srcSet}
+                        src={route ? thumb.src : lessonThumb || item.poster || thumb.src}
+                        srcSet={route ? thumb.srcSet : lessonThumb || item.poster ? undefined : thumb.srcSet}
                         sizes="96px"
                         width={thumb.width}
                         height={thumb.height}

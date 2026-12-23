@@ -65,14 +65,15 @@
 @media(max-width:1199px){.track button{flex-basis:104px}.reel{gap:1rem}.caption p{max-width:37vw}}
 @media(max-width:1023px){.caption p{max-width:43vw}.scene[data-frame=hero] img{object-position:44% center}}
 @media(max-width:767px){
- .hero{min-height:auto;padding-bottom:0;--stage:min(66vw,22rem);--foot:7rem}
- .hero .hero-content{padding-block:2rem 0}
+ .hero{min-height:auto;padding-bottom:0;--stage:min(66vw,22rem,max(9rem,calc(100svh - 31rem)));--foot:7rem}
+ .hero .hero-content{padding-block:max(.5rem,calc(2rem - 3svh)) 0}
  .hero:before{background:linear-gradient(to top,#03271f 0 var(--foot),transparent calc(var(--foot) + 4rem) calc(var(--foot) + var(--stage) - 2rem),#03271f calc(var(--foot) + var(--stage) + 2.5rem))}
  .cinema{inset:auto 0 var(--foot);height:calc(var(--stage) + 3rem);perspective:140vw}
  .scene,.scene[data-frame=conversation]{left:0;mask-image:none}
  .scene img{object-position:70% 45%}
  .scene[data-frame=hero] img{object-position:92% center}
 
+ .caption h1{margin-top:.75rem}
  .caption h1 em,.caption h1 span{transform-origin:center bottom}
  .caption p{max-width:26rem;line-height:1.55;min-height:4.65em;margin:1rem auto}
  .caption .eyebrow{letter-spacing:.12em;gap:.5rem}
