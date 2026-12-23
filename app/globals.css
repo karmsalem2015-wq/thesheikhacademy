@@ -673,7 +673,8 @@ input,select {border:1px solid #b5beb6;color:var(--green);background:#fff;height
   .theater-meta{padding:1rem}
   .theater-play-core{width:56px;height:56px}
   .theater-play-ring{width:72px;height:72px}
-  .theater-play{top:60%;gap:.5rem;white-space:nowrap}
+  .theater-play{top:60%;gap:1rem;white-space:nowrap}
+  .theater-play-label{font-size:.75rem;line-height:1.25;font-weight:650;padding:.2rem .65rem}
   .theater-badges{top:.5rem;inset-inline:.5rem}
   .theater-pill,.theater-dur{padding:.25rem .5rem;letter-spacing:0}
   .pricing-grid{grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
