@@ -4,7 +4,7 @@
 }
 .academy-banner .academy-intro h1 { max-width: none; }
 .academy-intro .academy-choice { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
-.academy-choice svg, .academy-sample .eyebrow { color: var(--gold); }
+.academy-choice svg, .academy-choice strong, .academy-sample .eyebrow { color: var(--gold); }
 .academy-sample {
   overflow: hidden;
   border: 1px solid #f7cd7366;

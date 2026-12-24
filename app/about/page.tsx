@@ -34,7 +34,10 @@ export default async function About() {
             <div className="eyebrow" data-reveal="up">About us</div>
             <h1 data-reveal="heading" data-delay="1">The Sheikh <em>Academy</em></h1>
             <p data-reveal="up" data-delay="2">We teach Quran, Arabic and Islamic studies in English to children and adults around the world. In a private Zoom lesson, you have time to read aloud, ask a question and try again with your teacher.</p>
-            <p className="academy-choice" data-reveal="up" data-delay="2"><Users size={20} aria-hidden="true" /> Request a male or female teacher for your lessons.</p>
+            <p className="academy-choice" data-reveal="up" data-delay="2">
+              <Users size={20} aria-hidden="true" />
+              <span>Request a <strong>male or female teacher</strong><span className="hidden md:inline"> for your lessons</span>.</span>
+            </p>
             <div className="academy-intro-actions" data-reveal="up" data-delay="3">
               <TrialButton icon="calendar" />
               <a className="control secondary" href="/courses/"><BookOpen size={18} aria-hidden="true" /> Explore Courses</a>
