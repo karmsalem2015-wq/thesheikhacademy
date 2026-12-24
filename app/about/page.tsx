@@ -5,6 +5,7 @@ import InnerPage from "../inner-page";
 import { MEDIA, courseImageProps, mediaSrcSet, mediaUrl } from "../media";
 import { TrialButton } from "../interactive";
 import { classSessions } from "../content";
+import LessonPreview from "./lesson-preview";
 import "./about.css";
 
 export const revalidate = 86400;
@@ -40,10 +41,7 @@ export default async function About() {
             </div>
           </div>
           {sample?.recording && <figure className="academy-sample" data-reveal="right" data-delay="2">
-            <video controls playsInline preload="none" poster="/media/lesson-recitation-tajweed.webp" aria-label={sample.title}>
-              <source src={sample.recording.webm.replace(/\.webm$/, ".mp4")} type="video/mp4" />
-              <source src={sample.recording.webm} type="video/webm" />
-            </video>
+            <LessonPreview title={sample.title} webm={sample.recording.webm} />
             <figcaption>
               <span className="eyebrow">Inside a lesson · {sample.recording.duration}</span>
               <strong>{sample.shortTitle}</strong>

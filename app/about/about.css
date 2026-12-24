@@ -12,7 +12,11 @@
   background: #021e19a6;
   box-shadow: 0 16px 40px #00160c40;
 }
-.academy-sample video { display: block; width: 100%; aspect-ratio: 16/9; background: #021e19; }
+.academy-sample video, .academy-preview { display: block; width: 100%; aspect-ratio: 16/9; background: #021e19; }
+.academy-preview { position: relative; display: grid; place-items: center; align-content: center; gap: .75rem; }
+.academy-preview .theater-play-label { position: relative; display: block; }
+.academy-preview:focus-visible { outline-offset: -5px; }
+.academy-preview:hover .theater-play-core { transform: scale(1.08); }
 .academy-sample figcaption { padding: 1.5rem; }
 .academy-sample strong { display: block; margin-top: .5rem; font: 600 1.5rem/1.1 var(--garamond), serif; }
 .academy-intro .academy-sample p { margin-top: .5rem; }
