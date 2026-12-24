@@ -12,7 +12,7 @@ import {
   Gift,
   ShieldCheck,
 } from "lucide-react";
-import { TrialButton, TrialProvider, Programs, Whatsapp } from "./interactive";
+import { TrialButton, TrialProvider, Programs, Whatsapp, FAQColumns } from "./interactive";
 import Showcase from "./showcase";
 import Benefits from "./benefits";
 import TrialConcierge from "./trial-concierge";
@@ -63,6 +63,7 @@ export default async function Home() {
     pricingPlans,
     classSessions,
   } = homepage;
+  const midpoint = Math.ceil(faqs.length / 2);
 
   preload(mediaUrl(MEDIA.heroMobile.file, 640), {
     as: "image",
@@ -285,17 +286,21 @@ export default async function Home() {
                 <MessageCircle size={18} aria-hidden="true" /> Ask us on WhatsApp
               </a>
             </div>
-            <div className="faq-list">
-              {faqs.map(([question, answer], index) => (
-                <details key={question} name="questions" open={index === 0} data-reveal-self="item">
-                  <summary>
-                    {question}
-                    <span className="faq-toggle" aria-hidden="true" />
-                  </summary>
-                  <p>{answer}{question === "How much do lessons cost?" && <> <a href="/pricing/" className="text-link">View plans and prices.</a></>}{question.includes("refund") && <> <a href="/refund/" className="text-link">Read our refund policy.</a></>}</p>
-                </details>
+            <FAQColumns>
+              {[faqs.slice(0, midpoint), faqs.slice(midpoint)].map((group, column) => (
+                <div className="faq-list" key={column}>
+                  {group.map(([question, answer], index) => (
+                    <details key={question} name={`questions-${column}`} open={column === 0 && index === 0} data-reveal-self="item">
+                      <summary>
+                        {question}
+                        <span className="faq-toggle" aria-hidden="true" />
+                      </summary>
+                      <p>{answer}{question === "How much do lessons cost?" && <> <a href="/pricing/" className="text-link">View plans and prices.</a></>}{question.includes("refund") && <> <a href="/refund/" className="text-link">Read our refund policy.</a></>}</p>
+                    </details>
+                  ))}
+                </div>
               ))}
-            </div>
+            </FAQColumns>
           </div>
         </section>
         {articles.length > 0 && (

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, UsersRound } from "lucide-react";
 import { articles } from "../articles";
 import { classSessions, contact } from "../content";
 import { courseImageProps, mediaUrl } from "../media";
@@ -96,7 +96,7 @@ export default async function CourseSingle({ course, details }: { course: Course
             <p className="course-hero-promise">{details.promise}</p>
           </div>
           <figure className="course-hero-art">
-            <img {...courseImageProps(course.pageSlug)} sizes="(max-width: 767px) 90vw, (max-width: 1023px) min(76vw, 640px), min(32vw, 640px)" alt={course.imageAlt} fetchPriority="high" decoding="async" />
+            <img {...courseImageProps(course.pageSlug)} sizes="(max-width: 767px) 90vw, (max-width: 1023px) min(76vw, 640px), min(36vw, 768px)" alt={course.imageAlt} fetchPriority="high" decoding="async" />
           </figure>
           <div className="course-hero-details">
             <dl className="course-meta-strip">
@@ -115,12 +115,23 @@ export default async function CourseSingle({ course, details }: { course: Course
 
       <section className="shell course-block course-who">
         <SectionTitle label="Who it is for">Is this course <em>for you?</em></SectionTitle>
-        <div className="course-prose">
-          {details.whoFor.map((line, i) => <p key={i}><Inline text={line} /></p>)}
-          {details.profiles.length > 0 && <ul className="course-check-list">{details.profiles.map((line, i) => <li key={i}><CheckCircle2 size={20} aria-hidden="true" /><span><Inline text={line} /></span></li>)}</ul>}
-          <h3>Prerequisites</h3>
-          <ul className="course-check-list">{details.prerequisites.map((line, i) => <li key={i}><CheckCircle2 size={20} aria-hidden="true" /><span><Inline text={line} /></span></li>)}</ul>
-          <p className="course-note">Not sure this is the right level? Book the free trial and the teacher will place you in the first lesson.</p>
+        <div className="course-prose course-fit">
+          <div className="course-fit-intro">
+            {details.whoFor.map((line, i) => <p key={i}><Inline text={line} /></p>)}
+          </div>
+          <aside className="course-requirements">
+            <h3><ClipboardCheck aria-hidden="true" /> Prerequisites</h3>
+            <ul className="course-check-list">{details.prerequisites.map((line, i) => <li key={i}><CheckCircle2 size={20} aria-hidden="true" /><span><Inline text={line} /></span></li>)}</ul>
+            <p><strong>Not sure this is the right level?</strong> <a href={bookHref}>Book the free trial</a> and the teacher will place you in the first lesson.</p>
+          </aside>
+          {details.profiles.length > 0 && (
+            <div className="course-profiles">
+              <h3><UsersRound aria-hidden="true" /> Students who benefit from this course</h3>
+              <ul>{details.profiles.map((line, i) => (
+                <li key={i}><CheckCircle2 size={20} aria-hidden="true" /><span><Inline text={line} /></span></li>
+              ))}</ul>
+            </div>
+          )}
         </div>
       </section>
 
@@ -187,10 +198,14 @@ export default async function CourseSingle({ course, details }: { course: Course
       </section>}
 
       <section className="shell course-block course-price-note" aria-label="Course pricing information">
-        <p className="course-price-copy">Every course is taught one-to-one.</p>
-        {starter && <div className="course-price-start"><p>From <strong>${starter.monthly}</strong> / month</p><span>{starter.perClass.replace("/class", "")} per 30-minute class</span></div>}
-        <p>Plans for 1, 2, 3 or 4 classes per week; 45- and 60-minute classes available.</p>
-        <a className="text-link" href="/pricing/">See all plans <ArrowRight size={16} aria-hidden="true" /></a>
+        <div className="course-price-panel">
+          <div className="course-price-copy">
+            <h2>Every course is taught <em>one-to-one.</em></h2>
+            <p>Plans for 1, 2, 3 or 4 classes per week. 45- and 60-minute classes available.</p>
+          </div>
+          {starter && <div className="course-price-start"><p>From <strong>${starter.monthly}</strong> / month</p><span>{starter.perClass.replace("/class", "")} per 30-minute class</span></div>}
+          <a className="control gold" href="/pricing/">See all plans <ArrowRight size={16} aria-hidden="true" /></a>
+        </div>
       </section>
       <PricingSection durations={durations} plans={plans} courseSlug={course.pageSlug} recommendedFrequency={details.recommendedFrequency} currentPricesOnly />
 

@@ -268,28 +268,68 @@ export function Programs() {
   );
 }
 
+export function FAQColumns({ children }: { children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const columns = root.current?.querySelectorAll(".faq-list");
+    if (!columns) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function groupQuestions() {
+      columns?.forEach((column, index) => {
+        column.querySelectorAll("details").forEach(item => {
+          item.name = desktop.matches ? `questions-${index}` : "questions";
+        });
+      });
+    }
+    const first = root.current?.querySelector("details");
+    if (first && desktop.matches) first.open = false;
+    groupQuestions();
+    desktop.addEventListener("change", groupQuestions);
+    return () => desktop.removeEventListener("change", groupQuestions);
+  }, []);
+  return <div className="faq-columns" ref={root}>{children}</div>;
+}
+
 export function Whatsapp() {
   const { contact } = useContext(SiteContext);
   const [visible, setVisible] = useState(false);
+  const link = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const hero = document.getElementById("home") ?? document.querySelector<HTMLElement>(".inner-banner, .reading-cover, .pricing-band.is-standalone");
+    const home = document.getElementById("home");
+    const hero = home ?? document.querySelector<HTMLElement>(".inner-banner, .reading-cover, .pricing-band.is-standalone");
     const footer = document.getElementById("footer");
-    const trial = document.getElementById("trial");
+    const trial = document.getElementById("how") ?? document.querySelector(".booking-page, #trial");
+    const mobile = window.matchMedia("(max-width: 1023px)");
     let frame = 0;
     function sync() {
       frame = 0;
       const heroRect = hero?.getBoundingClientRect();
       const footerRect = footer?.getBoundingClientRect();
-      const afterHero = heroRect ? heroRect.bottom <= 0 : window.scrollY > 140;
+      const afterHero = heroRect ? heroRect.bottom <= (home ? window.innerHeight * .8 : 0) && window.scrollY > 0 : window.scrollY > 140;
       const footerVisible = Boolean(footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0);
-      const trialRect = document.getElementById("trial")?.getBoundingClientRect();
-      const trialVisible = Boolean(trialRect && trialRect.top < window.innerHeight && trialRect.bottom > 0);
-      const overlapsAction = window.innerWidth < 1024 && Array.from(document.querySelectorAll<HTMLElement>("main .control.gold, main .plan-cta")).some(el => {
-        const r=el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && r.left < 70 && r.right > 12 && r.top < window.innerHeight - 10 && r.bottom > window.innerHeight - 85;
-      });
-      setVisible(afterHero && !footerVisible && !trialVisible && !overlapsAction);
+      const trialRect = trial?.getBoundingClientRect();
+      const atForm = trialRect && trialRect.top < window.innerHeight && trialRect.bottom > window.innerHeight - 80;
+      const show = afterHero && !footerVisible && !atForm;
+      const button = link.current;
+      if (show && button && mobile.matches) {
+        // Check the resting position, even while the button is lifted over a control.
+        const bottom = window.innerHeight - parseFloat(getComputedStyle(button).bottom);
+        const top = bottom - button.offsetHeight;
+        let lift = 0;
+        const x = button.offsetLeft + button.offsetWidth / 2;
+        for (const y of [top, (top + bottom) / 2, bottom]) {
+          const action = document.elementsFromPoint(x, y).find(el =>
+            el.matches("main .control, main .plan-cta, main .duration-bar"));
+          if (action) {
+            lift = bottom - action.getBoundingClientRect().top + 8;
+            break;
+          }
+        }
+        const offset = `${Math.ceil(lift)}px`;
+        if (button.style.getPropertyValue("--wa-lift") !== offset) button.style.setProperty("--wa-lift", offset);
+      }
+      setVisible(show);
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -309,11 +349,13 @@ export function Whatsapp() {
     };
   }, []);
 
-  if (!visible) return null;
-
   return (
     <a
+      ref={link}
       className="whatsapp"
+      data-visible={visible}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       href={contact.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
