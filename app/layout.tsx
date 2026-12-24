@@ -22,6 +22,18 @@ const display = localFont({
 
 const allowIndexing = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
 
+// One featured guide per topic. The archive keeps the full article titles.
+const featuredGuides = new Map([
+  ["what-is-tajweed", "What Is Tajweed?"],
+  ["how-to-pray-salah", "How to Pray Salah Step by Step"],
+  ["arabic-alphabet", "The Arabic Alphabet"],
+  ["how-to-memorize-the-quran", "How to Memorize the Quran"],
+]);
+const blogMenu = articleGroups(articles.flatMap(article => {
+  const title = featuredGuides.get(article.slug);
+  return title ? [{ ...article, title }] : [];
+}));
+
 export const metadata: Metadata = {
   title: "Online Quran, Arabic & Islamic Studies | The Sheikh Academy",
   description: "Learn Quran recitation, Arabic and Islamic studies online with English-speaking teachers. Try two free 30-minute lessons at The Sheikh Academy.",
@@ -32,5 +44,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd(academySchema)}}/><ScrollMotion /><BlogMenuProvider value={articleGroups(articles)}>{children}</BlogMenuProvider></body></html>;
+  return <html lang="en" className={body.variable + " " + display.variable}><body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd(academySchema)}}/><ScrollMotion /><BlogMenuProvider value={blogMenu}>{children}</BlogMenuProvider></body></html>;
 }

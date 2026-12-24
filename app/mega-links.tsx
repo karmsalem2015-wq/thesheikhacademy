@@ -10,7 +10,6 @@ import {
   BookOpenText,
   ChevronDown,
   Feather,
-  FileText,
   GraduationCap,
   HeartHandshake,
   Languages,
@@ -83,10 +82,45 @@ const ART_FALLBACK_ICONS: Record<SceneArt, LucideIcon> = {
   conversation: MessageCircle,
 };
 
-function resolveItemIcon(isBlog: boolean, href: string, art: SceneArt): LucideIcon {
-  if (isBlog) return FileText;
+function resolveItemIcon(href: string, art: SceneArt): LucideIcon {
   const slug = href.split(/[?#]/)[0].split("/").filter(Boolean).pop() ?? "";
   return COURSE_SLUG_ICONS[slug] ?? ART_FALLBACK_ICONS[art] ?? BookOpen;
+}
+
+function BlogLinks({ topics, close }: { topics: MenuGroup[]; close: () => void }) {
+  return (
+    <>
+      <div className="blog-menu-grid">
+        <div className="blog-topics">
+          <p>Browse by topic</p>
+          {topics.map(topic => {
+            const TopicIcon = GROUP_ICONS[topic.title] ?? Newspaper;
+            return (
+              <a href={topic.href} key={topic.href} onClick={close}>
+                <TopicIcon size={16} aria-hidden="true" />
+                {topic.title}
+              </a>
+            );
+          })}
+        </div>
+        <div className="blog-featured">
+          <p>Featured articles</p>
+          {topics.flatMap(topic => topic.links).map(article => (
+            <a href={article.href} key={article.href} onClick={close}>
+              {article.title}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="blog-menu-actions">
+        <a href="/blogs/" onClick={close}>View all articles <ArrowRight size={15} aria-hidden="true" /></a>
+        <a href="/courses/" onClick={close} className="blog-courses">
+          <BookOpen size={16} aria-hidden="true" /> Explore courses
+        </a>
+      </div>
+    </>
+  );
 }
 
 export function MegaLinks({ kind, groups, expanded, active, toggle, close }: Props) {
@@ -158,11 +192,16 @@ export function MegaLinks({ kind, groups, expanded, active, toggle, close }: Pro
       >
         <ChevronDown />
       </button>
-      {expanded && (
+      {expanded && isBlog && (
+        <div className="mega-flyout mega-blogs" id={id}>
+          <BlogLinks topics={topics} close={close} />
+        </div>
+      )}
+      {expanded && !isBlog && (
         <div className="mega-flyout" id={id}>
-          <div className={"mega-grid mega-" + kind}>
-            {(groups ?? topics).map((group) => {
-              const GroupIcon = GROUP_ICONS[group.title] ?? (isBlog ? Newspaper : BookOpenText);
+          <div className="mega-grid mega-courses">
+            {groups?.map((group) => {
+              const GroupIcon = GROUP_ICONS[group.title] ?? BookOpenText;
               return (
                 <div key={group.href} className="mega-column">
                   <a href={group.href} onClick={close} className="mega-topic">
@@ -174,7 +213,7 @@ export function MegaLinks({ kind, groups, expanded, active, toggle, close }: Pro
                   </a>
                   <div className="mega-list">
                     {group.links.map((item) => {
-                      const ItemIcon = resolveItemIcon(isBlog, item.href, item.art);
+                      const ItemIcon = resolveItemIcon(item.href, item.art);
                       return (
                         <a key={item.href} href={item.href} onClick={close} className="mega-item">
                           <span className="mega-icon" aria-hidden="true">
@@ -190,7 +229,7 @@ export function MegaLinks({ kind, groups, expanded, active, toggle, close }: Pro
             })}
           </div>
           <a href={href} className="mega-all" onClick={close}>
-            {isBlog ? "View all articles" : "Explore all courses"}{" "}
+            Explore all courses
             <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
