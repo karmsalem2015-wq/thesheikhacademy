@@ -862,8 +862,8 @@ main .hero-content p,main .founder-intro,main .founder-card p{font-size:var(--ed
 
 @media(max-width:767px){
  .benefits{border-top:3px solid #03291f;box-shadow:inset 0 5px 9px -6px #00150f}
- .pricing-band.is-standalone{background:radial-gradient(ellipse at 20% 0%,#0b4535,transparent 62%),#021f18;background-attachment:fixed}
- .pricing-band.is-standalone::before{background:linear-gradient(#080a0a38,#080a0a38),var(--pattern-bg) center top/100vw auto repeat-y;background-attachment:fixed;mask-image:none;opacity:.24}
+ .pricing-band{background:radial-gradient(ellipse at 20% 0%,#0b4535,transparent 62%),#021f18;background-attachment:fixed}
+ .pricing-band::before{background:linear-gradient(#080a0a38,#080a0a38),var(--pattern-bg) center top/100vw auto repeat-y;background-attachment:fixed;mask-image:none;opacity:.24}
 }
 @media(min-width:768px){
  .pricing-band.is-standalone{background:radial-gradient(ellipse at 20% 0%,#0b4535,transparent 62%),#021f18;background-attachment:fixed}

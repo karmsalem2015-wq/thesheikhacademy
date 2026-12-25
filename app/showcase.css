@@ -123,3 +123,9 @@
  .hero .pf-actions .control svg{width:16px;height:16px}
 }
 @media(max-width:360px){.hero .pf-actions .control{font-size:.875rem;white-space:normal;line-height:1.15}.hero .pf-actions .control svg{width:14px;height:14px}}
+
+/* Compact caption rhythm without moving the cinema/dock below it. */
+@media(max-width:767px){
+ .hero .caption p{margin-block:.75rem .625rem}
+ .hero .reel{margin-top:calc(var(--stage) + .625rem)}
+}
