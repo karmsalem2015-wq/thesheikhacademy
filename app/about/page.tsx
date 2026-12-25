@@ -33,7 +33,7 @@ export default async function About() {
           <div>
             <div className="eyebrow" data-reveal="up">About us</div>
             <h1 data-reveal="heading" data-delay="1">The Sheikh <em>Academy</em></h1>
-            <p data-reveal="up" data-delay="2">We teach Quran, Arabic and Islamic studies in English to children and adults around the world. In a private Zoom lesson, you have time to read aloud, ask a question and try again with your teacher.</p>
+            <p data-reveal="up" data-delay="2">Learn Quran, Arabic and Islamic studies in English through private Zoom lessons for children and adults worldwide.</p>
             <p className="academy-choice" data-reveal="up" data-delay="2">
               <Users size={20} aria-hidden="true" />
               <span>Request a <strong>male or female teacher</strong><span className="hidden md:inline"> for your lessons</span>.</span>
@@ -48,7 +48,7 @@ export default async function About() {
             <figcaption>
               <span className="eyebrow">Inside a lesson · {sample.recording.duration}</span>
               <strong>{sample.shortTitle}</strong>
-              <p>{sample.summary}</p>
+              <p>Watch Sheikh Muhammad guide a student through Surah Al-Baqarah, correcting recitation step by step.</p>
             </figcaption>
           </figure>}
         </div>

@@ -14,11 +14,11 @@ export default function CourseList({ category }: { category?: string }) {
   const [query, setQuery] = useState("");
   const current = programs.find(p => p.id === category);
   const intros: Record<string, string> = { quran: "Explore recitation, memorization and understanding of the Quran, with guided lessons for children and adults.", arabic: "Develop your Arabic reading, speaking, grammar and writing skills, one practical step at a time.", islam: "Explore Islamic beliefs, worship, Hadith and Seerah through structured one-to-one study." };
-  const keywords = query.toLowerCase().trim().split(/\s+/);
-  const results = (current ? [current] : programs).flatMap(program =>
+  const keywords = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = (keywords.length || !current ? programs : [current]).flatMap(program =>
     program.courses.map(course => ({ program, course, detail: courseDetails[course.slug] }))
   ).filter(({program, course, detail}) => {
-    const terms = [course.title, program.title, detail?.description].join(" ").toLowerCase();
+    const terms = [course.title, detail?.description, course.slug].join(" ").toLowerCase();
     return keywords.every(word => terms.includes(word));
   });
   return (
@@ -34,7 +34,7 @@ export default function CourseList({ category }: { category?: string }) {
       </div>
       <div className="shell inner-content">
         <BrowseFilters kind="courses" value={query} onSearch={setQuery}
-          options={[{title:"All courses",href:"/courses/",active:!current},...programs.map(p=>({title:p.title,href:`/courses/${p.id}/`,active:p===current}))]}
+          options={[{title:"All courses",href:"/courses/",count:programs.reduce((sum,p)=>sum+p.courses.length,0),active:!current},...programs.map(p=>({title:p.title,href:`/courses/${p.id}/`,count:p.courses.length,active:p===current}))]}
           count={results.length} />
         {results.length === 0 && (
           <div className="empty-results">
@@ -59,7 +59,7 @@ export default function CourseList({ category }: { category?: string }) {
               </div>
             </article>
           );})}
-          {current && results.length === current.courses.length && <article className="catalog-card catalog-cta" data-reveal-self="card">
+          {current && !keywords.length && results.length === current.courses.length && <article className="catalog-card catalog-cta" data-reveal-self="card">
             <div><div className="eyebrow">Two free lessons</div><h2>Find your starting point</h2><p>Start with two free 30-minute lessons. Your teacher can help you choose the course.</p><a className="control gold" href={bookingHref()}>Book a Free Trial <ArrowRight size={18}/></a></div>
           </article>}
         </div>

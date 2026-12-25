@@ -296,7 +296,7 @@ export default async function ArticlePage({ params }: Props) {
                 data-delay="2"
               />
               <dl className="reading-byline reading-meta" aria-label="Article information">
-                <div className="reading-meta-card"><dt><PenLine size={16} aria-hidden="true"/>Written by</dt><dd><a href="/about/">The Sheikh Academy editorial team</a></dd></div>
+                <div className="reading-meta-card"><dt><PenLine size={16} aria-hidden="true"/>Written by</dt><dd><a href="/about/">Sheikh Academy Team</a></dd></div>
                 {article.originalDate && <div className="reading-meta-card"><dt><CalendarDays size={16} aria-hidden="true"/>Published</dt><dd><time dateTime={article.originalDate}>{dateLabel(article.originalDate)}</time></dd></div>}
                 {article.modifiedDate !== article.originalDate && <div className="reading-meta-card"><dt><RefreshCw size={16} aria-hidden="true"/>Updated</dt><dd><time dateTime={article.modifiedDate}>{dateLabel(article.modifiedDate)}</time></dd></div>}
                 <div className="reading-meta-card"><dt><Clock size={16} aria-hidden="true"/>Reading time</dt><dd>{readingTime} min read</dd></div>
@@ -319,7 +319,7 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </section>
             <aside className="reading-editorial">
-              <p>Written by <a href="/about/">The Sheikh Academy editorial team</a>.</p>
+              <p>Written by <a href="/about/">Sheikh Academy Team</a>.</p>
               <p>This article is educational. For rulings on your own situation, ask a qualified teacher.</p>
             </aside>
             <section className="reading-related">

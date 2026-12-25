@@ -7,10 +7,10 @@ import type { ArticleItem } from "../articles";
 
 type ListingArticle = Pick<ArticleItem, "slug" | "title" | "category" | "art" | "excerpt" | "courseTitle">;
 
-export default function ArticleBrowser({ articles, options }: { articles: readonly ListingArticle[]; options: readonly BrowseOption[] }) {
+export default function ArticleBrowser({ articles, options, selectedCategory }: { articles: readonly ListingArticle[]; options: readonly BrowseOption[]; selectedCategory?: string }) {
   const [query, setQuery] = useState("");
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const results = articles.filter(a => terms.every(term => [a.title,a.category,a.excerpt,a.courseTitle].join(" ").toLowerCase().includes(term)));
+  const results = articles.filter(a => terms.length ? terms.every(term => [a.title,a.excerpt,a.courseTitle].join(" ").toLowerCase().includes(term)) : (!selectedCategory || a.category === selectedCategory));
   return <>
     <BrowseFilters kind="articles" value={query} onSearch={setQuery} options={options} count={results.length} />
     {results.length ? <ArticleCards articles={results} /> : (

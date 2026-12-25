@@ -107,3 +107,16 @@ article.reading {background:var(--paper);border:0;border-radius:0;box-shadow:non
 @media(max-width:767px){
  .reading-cover,.reading-course{background-image:linear-gradient(#080a0a1f,#080a0a1f),linear-gradient(110deg,#03281edf,#093e30af),var(--pattern-bg)}
 }
+
+@media(max-width:767px){
+ .reading-cover .shell{row-gap:.35rem}
+ .reading-cover .reading-intro{margin-bottom:.5rem}
+ .reading-cover .reading-byline{margin-top:.5rem}
+ .reading .reading-body table{width:max-content;min-width:100%;max-width:none;table-layout:auto}
+ .reading .reading-body :is(th,td){min-width:10rem;max-width:19rem;white-space:normal;overflow-wrap:anywhere;padding:.65rem .8rem}
+ .reading .reading-body :is(th,td):first-child{min-width:7rem;max-width:12rem}
+ .reading .reading-body :is(th,td)+:is(th,td){border-inline-start:1px solid #ded7c0}
+ .reading .reading-body th+th{border-inline-start-color:#ffffff36}
+ .reading .reading-faq summary{font-size:.875rem;min-height:44px;line-height:1.4;align-content:center}
+ .reading .reading-faq details{padding:.4rem .75rem}
+}

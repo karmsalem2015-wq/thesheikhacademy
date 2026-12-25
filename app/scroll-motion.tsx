@@ -33,7 +33,7 @@ export default function ScrollMotion() {
           if (el.hasAttribute("data-reveal-self")) el.style.setProperty("--d", `${Math.min(i * 65, 260)}ms`);
           el.dataset.in = "true";
         });
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+      }, { rootMargin: "0px 0px 100px 0px", threshold: 0.01 });
       const register = () => {
         document.querySelectorAll<HTMLElement>(TARGET_SELECTOR).forEach(el => {
           if (el.dataset.in === "true" || observed.has(el)) return;
@@ -44,7 +44,7 @@ export default function ScrollMotion() {
             el.dataset.in = "true";
           } else {
             // Do not briefly hide the content that has already been painted.
-            if (rect.top < window.innerHeight * .90) alreadyVisible.add(el);
+            if (rect.top < window.innerHeight) alreadyVisible.add(el);
             observer?.observe(el);
           }
         });

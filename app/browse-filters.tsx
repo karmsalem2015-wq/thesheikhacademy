@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 
-export type BrowseOption = { title: string; href: string; active?: boolean };
+export type BrowseOption = { title: string; href: string; count: number; active?: boolean };
 type Props = {
   kind: "articles" | "courses";
   value: string;
@@ -15,7 +15,7 @@ type Props = {
 export default function BrowseFilters({ kind, value, onSearch, options, count }: Props) {
   const [draft, setDraft] = useState(value);
   const menu = useRef<HTMLDetailsElement>(null);
-  const active = options.find(o => o.active) ?? options[0];
+  const active = value.trim() ? options[0] : (options.find(o => o.active) ?? options[0]);
   useEffect(() => { setDraft(value); }, [value]);
   useEffect(() => {
     const closeOutside = (event: PointerEvent) => {
@@ -45,13 +45,13 @@ export default function BrowseFilters({ kind, value, onSearch, options, count }:
         <button className="browse-search-submit" type="submit">Search</button>
       </form>
       <details className="browse-dropdown" ref={menu}>
-        <summary aria-label={`Filter ${kind} by category: ${active?.title}`}>
-          <SlidersHorizontal size={17} aria-hidden="true"/><span>{active?.title}</span><ChevronDown size={17} aria-hidden="true"/>
+        <summary aria-label={`Filter ${kind} by category: ${active?.title} (${active?.count})`}>
+          <SlidersHorizontal size={17} aria-hidden="true"/><span>{active?.title}<span className="browse-option-count"> ({value.trim() ? count : active?.count})</span></span><ChevronDown size={17} aria-hidden="true"/>
         </summary>
         <nav aria-label={`${kind} categories`}>
           {options.map(option => (
-            <a key={option.href} href={option.href} aria-current={option.active ? "page" : undefined}>
-              <span>{option.title}</span>{option.active && <Check size={16} aria-hidden="true"/>}
+            <a key={option.href} href={option.href} aria-current={option === active ? "page" : undefined}>
+              <span>{option.title}<span className="browse-option-count"> ({option.count})</span></span>{option === active && <Check size={16} aria-hidden="true"/>}
             </a>
           ))}
         </nav>

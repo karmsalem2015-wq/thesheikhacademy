@@ -91,8 +91,10 @@ export default async function CourseSingle({ course, details }: { course: Course
               <a href={trackHref}>{course.track}</a><span aria-hidden="true">/</span>
               <span aria-current="page">{course.title}</span>
             </nav>
-            <PageShareActions title={course.title} url={courseUrl} category={course.track} />
-            <h1>{course.title}</h1>
+            <div className="course-title-share">
+              <PageShareActions title={course.title} url={courseUrl} category={course.track} />
+              <h1>{course.title}</h1>
+            </div>
             <p className="course-hero-promise">{details.promise}</p>
           </div>
           <figure className="course-hero-art">

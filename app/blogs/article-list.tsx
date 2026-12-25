@@ -21,8 +21,9 @@ export default async function ArticleList({ topic }: { topic?: string }) {
       <div className="shell inner-content">
         <h2 className="sr-only">{topic ? selected[0].category + " articles" : "All articles"}</h2>
         <ArticleBrowser
-          articles={selected.map(({slug,title,category,art,excerpt,courseTitle}) => ({slug,title,category,art,excerpt,courseTitle}))}
-          options={[{title:"All articles",href:"/blogs/",active:!topic},...articleGroups(articles).map(g => ({title:g.title,href:g.href,active:topic === topicSlug(g.title)}))]}
+          articles={articles.map(({slug,title,category,art,excerpt,courseTitle}) => ({slug,title,category,art,excerpt,courseTitle}))}
+          options={[{title:"All articles",href:"/blogs/",count:articles.length,active:!topic},...articleGroups(articles).map(g => ({title:g.title,href:g.href,count:g.links.length,active:topic === topicSlug(g.title)}))]}
+          selectedCategory={topic ? selected[0].category : undefined}
         />
       </div>
     </InnerPage>
